@@ -4,7 +4,7 @@ import { auth } from "./firebase";
 // Throws an Error with the server's message so pages can show it.
 export async function callApi<T = unknown>(
   path: string,
-  method: "POST" | "DELETE",
+  method: "POST" | "PATCH" | "DELETE",
   body?: object
 ): Promise<T> {
   const token = await auth.currentUser?.getIdToken();

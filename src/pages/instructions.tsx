@@ -72,8 +72,9 @@ const Instructions: NextPage = () => {
             data, o horário, o local da revelação e o valor dos presentes.
           </Step>
           <Step n={3}>
-            Envie o código do convite e a senha para seus amigos, por exemplo
-            pelo WhatsApp.
+            Na página do grupo, toque em &quot;Enviar convite&quot; para mandar
+            o link, o código e a senha para seus amigos pelo WhatsApp ou outro
+            app.
           </Step>
           <Step n={4}>
             Quando todos tiverem entrado, toque em &quot;Sortear grupo&quot;. São
@@ -139,6 +140,19 @@ const Instructions: NextPage = () => {
           <Question q="Alguém entrou com o nome errado ou por engano.">
             Antes do sorteio, quem organizou pode remover a pessoa tocando no X
             ao lado do nome. Ela pode entrar de novo com o nome certo.
+          </Question>
+          <Question q="Preciso mudar a data, o local ou a senha.">
+            Quem organizou pode tocar em &quot;Editar grupo&quot; na página do
+            grupo, a qualquer momento. Lá também dá para excluir o grupo.
+          </Question>
+          <Question q="Quero sair de um grupo.">
+            Antes do sorteio, toque em &quot;Sair do grupo&quot; no fim da página
+            do grupo. Depois do sorteio não dá mais para sair, porque alguém já
+            tirou você.
+          </Question>
+          <Question q="Errei a senha várias vezes e não consigo entrar.">
+            Por segurança, depois de 5 tentativas erradas é preciso esperar 15
+            minutos. Confira a senha com quem organizou o grupo.
           </Question>
           <Question q="Alguém ainda não entrou e o sorteio já foi feito.">
             Depois do sorteio o grupo fica fechado. Será preciso criar um grupo

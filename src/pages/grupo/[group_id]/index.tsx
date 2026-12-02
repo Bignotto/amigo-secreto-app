@@ -18,6 +18,7 @@ const Group: NextPage = () => {
   const router = useRouter();
   const [showFriend, setShowFriend] = useState(false);
   const [drawing, setDrawing] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
   const id = router.query.group_id?.toString().toUpperCase();
   const { group, members, password, me, drawnMember, isOwner, isDrawn } =
@@ -38,6 +39,19 @@ const Group: NextPage = () => {
       alert((e as Error).message);
     }
     setDrawing(false);
+  };
+
+  const handleLeaveGroup = async () => {
+    if (!confirm(`Sair do grupo "${group?.name}"? Para voltar, você vai precisar do código e da senha.`))
+      return;
+    setLeaving(true);
+    try {
+      await callApi(`/api/groups/${id}/leave`, "POST");
+      router.replace("/");
+    } catch (e) {
+      alert((e as Error).message);
+      setLeaving(false);
+    }
   };
 
   if (group === null) {
@@ -63,7 +77,13 @@ const Group: NextPage = () => {
           <Text>Carregando...</Text>
         ) : (
           <>
-            {!isDrawn && <Invite code={id ?? ""} pass={password ?? ""} />}
+            {!isDrawn && (
+              <Invite
+                code={id ?? ""}
+                pass={password ?? ""}
+                groupName={group.name}
+              />
+            )}
             <GroupInfo
               name={group.name}
               value={group.value}
@@ -86,8 +106,8 @@ const Group: NextPage = () => {
             ) : isOwner ? (
               <HelpBox id="group-owner" title="Você organiza este grupo">
                 <Text>
-                  Envie o código do convite e a senha acima para seus amigos.
-                  Eles entram pela tela inicial, em &quot;Entrar no grupo&quot;.
+                  Toque em &quot;Enviar convite&quot; para mandar o link, o
+                  código e a senha para seus amigos pelo WhatsApp ou outro app.
                 </Text>
                 <Text>
                   Quando todos tiverem entrado, toque em &quot;Sortear
@@ -96,7 +116,9 @@ const Group: NextPage = () => {
                 </Text>
                 <Text>
                   Alguém entrou por engano? Use o X ao lado do nome para
-                  remover a pessoa antes do sorteio.
+                  remover a pessoa antes do sorteio. Em &quot;Editar
+                  grupo&quot; você muda a data, o local, a senha ou exclui o
+                  grupo.
                 </Text>
               </HelpBox>
             ) : (
@@ -149,6 +171,18 @@ const Group: NextPage = () => {
               </Button>
             )}
 
+            {isOwner && (
+              <Button
+                width="100%"
+                mt="3"
+                variant="outline"
+                borderColor="gray.600"
+                onClick={() => router.push(`/grupo/${id}/editar`)}
+              >
+                Editar grupo
+              </Button>
+            )}
+
             <FriendsList
               groupId={id ?? ""}
               groupName={group.name}
@@ -156,6 +190,18 @@ const Group: NextPage = () => {
               ownerUid={group.ownerUid}
               canRemove={isOwner && !isDrawn}
             />
+
+            {!isOwner && !isDrawn && (
+              <Button
+                mt="8"
+                variant="plain"
+                color="red.300"
+                loading={leaving}
+                onClick={handleLeaveGroup}
+              >
+                Sair do grupo
+              </Button>
+            )}
           </>
         )}
       </Flex>
