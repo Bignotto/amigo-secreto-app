@@ -1,4 +1,4 @@
-import { Text, Flex, Button, Link, Box, Icon } from "@chakra-ui/react";
+import { Text, Flex, Button, Icon } from "@chakra-ui/react";
 import { FormEvent } from "react";
 import { FiAward, FiXCircle } from "react-icons/fi";
 import { Friend } from "../hooks/IFriend";
@@ -40,14 +40,20 @@ export function FriendsList({
           justify="space-between"
         >
           <Text>{friend.name}</Text>
-          {!i && <Icon as={FiAward} boxSize="4" mr="3" />}
+          {!i && (
+            <Icon boxSize="4" mr="3">
+              <FiAward />
+            </Icon>
+          )}
           {!!i && isAdmin && !isDrawn && (
             <Flex>
               <Button
-                variant="link"
+                variant="plain"
                 onClick={(e) => handleRemoveFriend(friend.id, e)}
               >
-                <Icon as={FiXCircle} boxSize="5" color="red.300" />
+                <Icon boxSize="5" color="red.300">
+                  <FiXCircle />
+                </Icon>
               </Button>
             </Flex>
           )}

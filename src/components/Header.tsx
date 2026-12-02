@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { Text, Flex, Button, Link } from "@chakra-ui/react";
+import { Text, Flex, Button } from "@chakra-ui/react";
 
 export function Header() {
   const router = useRouter();
@@ -7,7 +7,7 @@ export function Header() {
   return (
     <Flex w={["95vw", "25vw"]} flexDir="row" align="center" mt="3" mb="3">
       <Flex>
-        <Button onClick={() => router.back()} variant="link">
+        <Button onClick={() => router.back()} variant="plain">
           Voltar
         </Button>
       </Flex>
@@ -17,7 +17,7 @@ export function Header() {
         </Text>
       </Flex>
       <Flex>
-        <Button onClick={() => router.push("/instructions")} variant="link">
+        <Button onClick={() => router.push("/instructions")} variant="plain">
           Ajuda
         </Button>
       </Flex>

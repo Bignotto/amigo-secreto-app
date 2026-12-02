@@ -1,8 +1,9 @@
 import { FormEvent, useEffect, useState } from "react";
 import { NextPage } from "next";
-import { Text, Flex, Button, Link } from "@chakra-ui/react";
+import { Text, Flex, Button } from "@chakra-ui/react";
 import { useRouter } from "next/router";
 import { useGroup } from "../../hooks/useGroup";
+import { useLocalUser } from "../../hooks/useLocalUser";
 import { ref, set } from "firebase/database";
 import { Friend } from "../../hooks/IFriend";
 import { database } from "../../services/firebase";
@@ -17,51 +18,38 @@ import { FriendInfo } from "../../components/Friend";
 const Group: NextPage = () => {
   const router = useRouter();
 
-  const [localUser, setLocalUser] = useState("");
-  const [userName, setUserName] = useState("");
-
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [isDrawn, setIsDrawn] = useState(false);
-  const [drawnFriend, setDrawnFriend] = useState("");
-
+  const localUser = useLocalUser();
   const [showFriend, setShowFriend] = useState(false);
 
   const { group_id } = router.query;
   const id = group_id ? group_id.toString().toUpperCase() : "AAAAAA";
   const { group, friends, result } = useGroup(id);
 
-  useEffect(() => {
-    const user = localStorage.getItem("ams_app_user");
+  const friendIndex = friends.findIndex((friend) => friend.id === localUser);
+  const userName = friends[friendIndex]?.name ?? "";
+  const isDrawn = result.length > 0;
+  const drawnFriend =
+    isDrawn && friendIndex >= 0 ? result[friendIndex].id : "";
+  const isAdmin = !!localUser && localUser === group.ownerId;
 
-    if (!user) {
+  useEffect(() => {
+    if (localUser === null) {
       alert("Invalid Session not user");
       router.push("/");
+      return;
     }
 
-    if (router.isReady) {
-      if (Object.keys(group).length === 1) {
-        alert(group.name);
-        router.push("/");
-      }
+    if (router.isReady && Object.keys(group).length === 1) {
+      alert(group.name);
+      router.push("/");
+      return;
     }
 
-    const found = friends.find((friend) => friend.id === user);
-    if (!found && friends.length > 0) {
+    if (localUser && friends.length > 0 && friendIndex < 0) {
       alert("Invalid Session! not friend");
       router.push("/");
     }
-    setUserName(found?.name ?? "");
-
-    if (result.length > 0) setIsDrawn(true);
-
-    const friendIndex = friends.findIndex((friend) => friend.id === user);
-    if (result.length && friendIndex >= 0) {
-      setDrawnFriend(result[friendIndex].id);
-    }
-
-    setLocalUser(user || "");
-    setIsAdmin(user === group.ownerId);
-  }, [router, friends, group, result, isDrawn]);
+  }, [router, localUser, group, friends, friendIndex]);
 
   const handleDrawGroup = async (event: FormEvent) => {
     event.preventDefault();
@@ -160,7 +148,7 @@ const Group: NextPage = () => {
               </Button>
             )}
 
-            {friends.length && (
+            {friends.length > 0 && (
               <FriendsList
                 friends={friends}
                 groupId={id}

@@ -1,8 +1,7 @@
-import { Text, Flex, Button, Link, Box, Icon, Center } from "@chakra-ui/react";
-import { useRouter } from "next/router";
+import { Text, Flex, Center } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { Friend } from "../hooks/IFriend";
-import { ref, set, get, child } from "@firebase/database";
+import { ref, get, child } from "firebase/database";
 import { database } from "../services/firebase";
 
 interface FriendProps {
@@ -17,6 +16,8 @@ export function FriendInfo({ friendId }: FriendProps) {
   const [dontLike, setDontLike] = useState("");
 
   useEffect(() => {
+    if (!friendId) return;
+
     async function fetchUserData() {
       const userRef = ref(database);
       const userDataDatabase = await get(child(userRef, `users/${friendId}`));
@@ -24,6 +25,7 @@ export function FriendInfo({ friendId }: FriendProps) {
       const loadedUser: Friend = userDataDatabase.val();
       if (!loadedUser) {
         alert("Invalid User: user id not found");
+        return;
       }
       setName(loadedUser.name);
       setShoeSize(loadedUser.shoeSize ?? "");

@@ -1,11 +1,10 @@
 import { FormEvent, useState } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
-import crypto from "crypto";
-
 import { Flex, Button, Input, Text, Link } from "@chakra-ui/react";
 
 import { database } from "../services/firebase";
+import { randomId } from "../utils/randomId";
 import { ref, set, get, child } from "firebase/database";
 import { GroupAmigoSecreto } from "../hooks/IGroup";
 import HomeLogo from "../components/HomeLogo";
@@ -19,7 +18,7 @@ const Home: NextPage = () => {
 
   const handleCreateNewGroup = async (event: FormEvent) => {
     event.preventDefault();
-    const id = crypto.randomBytes(3).toString("hex").toUpperCase();
+    const id = randomId();
 
     localStorage.setItem("ams_app_user", id);
 
@@ -37,9 +36,6 @@ const Home: NextPage = () => {
   const handleInvite = async (event: FormEvent) => {
     event.preventDefault();
     setLoadingInvite(true);
-
-    const id = crypto.randomBytes(3).toString("hex").toUpperCase();
-    localStorage.setItem("ams_app_user", id);
 
     try {
       const groupRef = ref(database);
@@ -114,7 +110,7 @@ const Home: NextPage = () => {
             type="submit"
             bg="blue.600"
             mt="2"
-            isLoading={loadingInvite}
+            loading={loadingInvite}
           >
             Entrar no grupo
           </Button>

@@ -1,10 +1,10 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { NextPage } from "next";
 import { useRouter } from "next/router";
 import { Text, Flex, Input, Button } from "@chakra-ui/react";
-import crypto from "crypto";
 
 import { database } from "../../../services/firebase";
+import { randomId } from "../../../utils/randomId";
 import { ref, set } from "firebase/database";
 
 import { useGroup } from "../../../hooks/useGroup";
@@ -17,7 +17,6 @@ const Invite: NextPage = () => {
   const router = useRouter();
   const { invite_code } = router.query;
 
-  const [isLoading, setIsLoading] = useState(true);
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
 
@@ -25,15 +24,11 @@ const Invite: NextPage = () => {
 
   const { group, friends } = useGroup(code);
 
-  useEffect(() => {
-    setIsLoading(router.isReady);
-  }, [router.isReady]);
-
   const handleJoinWithPassword = async (event: FormEvent) => {
     event.preventDefault();
 
     if (password === group.password) {
-      const id = crypto.randomBytes(3).toString("hex").toUpperCase();
+      const id = randomId();
       localStorage.setItem("ams_app_user", id);
 
       const friend: Friend = {
@@ -68,7 +63,7 @@ const Invite: NextPage = () => {
           name={group.name}
           value={group.value}
           date={group.date}
-          time="10hs"
+          time={group.time}
           place={group.where}
         />
         <Flex
