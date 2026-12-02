@@ -1,0 +1,48 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "groups": {
+      "$groupId": {
+        ".read": true
+      }
+    },
+
+    "groupSecrets": {
+      "$groupId": {
+        ".read": "auth != null && root.child('members').child($groupId).child(auth.uid).exists()"
+      }
+    },
+
+    "members": {
+      "$groupId": {
+        ".read": "auth != null && data.child(auth.uid).exists()",
+        "$uid": {
+          "profile": {
+            ".write": "auth != null && auth.uid === $uid && root.child('members').child($groupId).child($uid).child('joinedAt').exists()",
+            "size": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "shoeSize": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "like": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "dontLike": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "draws": {
+      "$groupId": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+
+    "userGroups": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

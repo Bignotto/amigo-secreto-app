@@ -3,76 +3,36 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { Flex, Button, Input, Text, Link } from "@chakra-ui/react";
 
-import { database } from "../services/firebase";
-import { randomId } from "../utils/randomId";
-import { ref, set, get, child } from "firebase/database";
-import { GroupAmigoSecreto } from "../hooks/IGroup";
 import HomeLogo from "../components/HomeLogo";
+import { MyGroups } from "../components/MyGroups";
+import { AccountBox } from "../components/AccountBox";
 
 const Home: NextPage = () => {
   const router = useRouter();
 
   const [groupName, setGroupName] = useState("");
   const [invite, setInvite] = useState("");
-  const [loadingInvite, setLoadingInvite] = useState(false);
 
-  const handleCreateNewGroup = async (event: FormEvent) => {
+  const handleCreateNewGroup = (event: FormEvent) => {
     event.preventDefault();
-    const id = randomId();
-
-    localStorage.setItem("ams_app_user", id);
-
-    try {
-      await set(ref(database, `groups/${id}`), {
-        name: groupName,
-        ownerId: id,
-      });
-      router.push(`/grupo/new/${id}`);
-    } catch (e) {
-      console.error("Error adding document: ", e);
-    }
+    router.push({ pathname: "/grupo/new", query: { name: groupName.trim() } });
   };
 
-  const handleInvite = async (event: FormEvent) => {
+  const handleInvite = (event: FormEvent) => {
     event.preventDefault();
-    setLoadingInvite(true);
-
-    try {
-      const groupRef = ref(database);
-      const groupVal = await get(
-        child(groupRef, `groups/${invite.toUpperCase()}`)
-      );
-
-      setLoadingInvite(false);
-
-      const group: GroupAmigoSecreto = groupVal.val();
-      if (group) {
-        if (group?.result) {
-          alert("Este groupo já foi sorteado.");
-          router.push("/");
-          return;
-        }
-        router.push(`/grupo/invite/${invite.toUpperCase()}`);
-      } else alert("Grupo não encontrado!");
-    } catch (e) {
-      console.error("Error processing invitation: ", e);
-    }
+    const code = invite.trim().toUpperCase();
+    if (code) router.push(`/grupo/invite/${code}`);
   };
 
   return (
-    <Flex align="center" justify="center">
+    <Flex align="center" justify="center" mb="20">
       <Flex
         w={["95vw", "25vw"]}
         align="center"
         justify="center"
         flexDir="column"
       >
-        <Flex
-          width="100%"
-          as="form"
-          flexDir="column"
-          onSubmit={handleCreateNewGroup}
-        >
+        <Flex width="100%" flexDir="column">
           <HomeLogo />
           <Text>Faça o sorteio do seu grupo de Amigo Secreto!</Text>
           <br />
@@ -83,6 +43,17 @@ const Home: NextPage = () => {
               Veja como funciona.
             </Link>
           </Text>
+        </Flex>
+        <Flex width="100%" flexDir="column">
+          <MyGroups />
+          <AccountBox />
+        </Flex>
+        <Flex
+          width="100%"
+          as="form"
+          flexDir="column"
+          onSubmit={handleCreateNewGroup}
+        >
           <Text mt="10" fontFamily="Roboto">
             Qual vai ser o nome do seu grupo?
           </Text>
@@ -105,13 +76,7 @@ const Home: NextPage = () => {
             value={invite}
             onChange={(event) => setInvite(event.target.value)}
           />
-          <Button
-            width="100%"
-            type="submit"
-            bg="blue.600"
-            mt="2"
-            loading={loadingInvite}
-          >
+          <Button width="100%" type="submit" bg="blue.600" mt="2">
             Entrar no grupo
           </Button>
         </Flex>

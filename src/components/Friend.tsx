@@ -1,44 +1,17 @@
 import { Text, Flex, Center } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
-import { Friend } from "../hooks/IFriend";
-import { ref, get, child } from "firebase/database";
-import { database } from "../services/firebase";
+import { Member } from "../hooks/IGroup";
 
 interface FriendProps {
-  friendId: string;
+  member: Member;
 }
 
-export function FriendInfo({ friendId }: FriendProps) {
-  const [name, setName] = useState("");
-  const [shoeSize, setShoeSize] = useState("");
-  const [size, setSize] = useState("");
-  const [like, setLike] = useState("");
-  const [dontLike, setDontLike] = useState("");
-
-  useEffect(() => {
-    if (!friendId) return;
-
-    async function fetchUserData() {
-      const userRef = ref(database);
-      const userDataDatabase = await get(child(userRef, `users/${friendId}`));
-
-      const loadedUser: Friend = userDataDatabase.val();
-      if (!loadedUser) {
-        alert("Invalid User: user id not found");
-        return;
-      }
-      setName(loadedUser.name);
-      setShoeSize(loadedUser.shoeSize ?? "");
-      setSize(loadedUser.size ?? "");
-      setLike(loadedUser.like ?? "");
-      setDontLike(loadedUser.dontLike ?? "");
-    }
-    fetchUserData();
-  }, [friendId]);
+export function FriendInfo({ member }: FriendProps) {
+  const { name } = member;
+  const { shoeSize, size, like, dontLike } = member.profile ?? {};
 
   return (
     <Flex
-      w={["95vw", "50vw"]}
+      w="100%"
       mt="3"
       mb="3"
       p="5"

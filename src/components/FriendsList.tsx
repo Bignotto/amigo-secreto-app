@@ -1,37 +1,41 @@
 import { Text, Flex, Button, Icon } from "@chakra-ui/react";
-import { FormEvent } from "react";
 import { FiAward, FiXCircle } from "react-icons/fi";
-import { Friend } from "../hooks/IFriend";
-import { useGroup } from "../hooks/useGroup";
+
+import { Member } from "../hooks/IGroup";
+import { callApi } from "../services/api";
 
 interface FriendsListProps {
-  friends: Friend[];
-  groupId?: string;
-  isAdmin?: boolean;
-  isDrawn?: boolean;
+  groupId: string;
+  groupName: string;
+  members: Member[];
+  ownerUid: string;
+  canRemove: boolean;
 }
 
 export function FriendsList({
-  friends,
-  groupId = "",
-  isAdmin = false,
-  isDrawn = false,
+  groupId,
+  groupName,
+  members,
+  ownerUid,
+  canRemove,
 }: FriendsListProps) {
-  const { group, removeFriend } = useGroup(groupId);
-
-  const handleRemoveFriend = async (friendId: string, e: FormEvent) => {
-    e.preventDefault();
-    await removeFriend(friendId);
+  const handleRemoveFriend = async (member: Member) => {
+    if (!confirm(`Remover ${member.name} do grupo?`)) return;
+    try {
+      await callApi(`/api/groups/${groupId}/members/${member.uid}`, "DELETE");
+    } catch (e) {
+      alert((e as Error).message);
+    }
   };
 
   return (
     <Flex flexDir="column" mt="3">
       <Text>
-        {friends.length} Participantes do grupo {group.name}
+        {members.length} Participantes do grupo {groupName}
       </Text>
-      {friends.map((friend, i) => (
+      {members.map((member) => (
         <Flex
-          key={friend.id}
+          key={member.uid}
           bg="gray.700"
           mt="2"
           p="1"
@@ -39,23 +43,25 @@ export function FriendsList({
           pl="3"
           justify="space-between"
         >
-          <Text>{friend.name}</Text>
-          {!i && (
+          <Text>{member.name}</Text>
+          {member.uid === ownerUid ? (
             <Icon boxSize="4" mr="3">
               <FiAward />
             </Icon>
-          )}
-          {!!i && isAdmin && !isDrawn && (
-            <Flex>
-              <Button
-                variant="plain"
-                onClick={(e) => handleRemoveFriend(friend.id, e)}
-              >
-                <Icon boxSize="5" color="red.300">
-                  <FiXCircle />
-                </Icon>
-              </Button>
-            </Flex>
+          ) : (
+            canRemove && (
+              <Flex>
+                <Button
+                  variant="plain"
+                  aria-label={`Remover ${member.name}`}
+                  onClick={() => handleRemoveFriend(member)}
+                >
+                  <Icon boxSize="5" color="red.300">
+                    <FiXCircle />
+                  </Icon>
+                </Button>
+              </Flex>
+            )
           )}
         </Flex>
       ))}
