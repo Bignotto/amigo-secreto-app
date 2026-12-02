@@ -1,5 +1,5 @@
-import { Text, Flex, Button, Link, Box, Icon } from "@chakra-ui/react";
-import { FiGift, FiTag, FiCalendar, FiClock, FiMapPin } from "react-icons/fi";
+import { Text, Flex, Icon } from "@chakra-ui/react";
+import { FiGift, FiCalendar, FiClock, FiMapPin } from "react-icons/fi";
 
 interface GroupProps {
   name: string;
@@ -20,8 +20,10 @@ export function Group({ name, value, date, time, place }: GroupProps) {
       color="black"
     >
       <Flex flexDir="row" align="center">
-        <Icon as={FiGift} boxSize="6" />
-        <Text fontSize="22px" mt="1" ml="3" isTruncated>
+        <Icon boxSize="6">
+          <FiGift />
+        </Icon>
+        <Text fontSize="22px" mt="1" ml="3" truncate>
           {name}
         </Text>
       </Flex>
@@ -35,7 +37,9 @@ export function Group({ name, value, date, time, place }: GroupProps) {
       )}
       {date && (
         <Flex flexDir="row" align="center" mt="3">
-          <Icon as={FiCalendar} boxSize="6" />
+          <Icon boxSize="6">
+            <FiCalendar />
+          </Icon>
           <Text fontSize="22px" mt="1" ml="3">
             {date}
           </Text>
@@ -43,7 +47,9 @@ export function Group({ name, value, date, time, place }: GroupProps) {
       )}
       {time && (
         <Flex flexDir="row" align="center" mt="3">
-          <Icon as={FiClock} boxSize="6" />
+          <Icon boxSize="6">
+            <FiClock />
+          </Icon>
           <Text fontSize="22px" mt="1" ml="3">
             {time}
           </Text>
@@ -51,7 +57,9 @@ export function Group({ name, value, date, time, place }: GroupProps) {
       )}
       {place && (
         <Flex flexDir="row" align="center" mt="3">
-          <Icon as={FiMapPin} boxSize="6" />
+          <Icon boxSize="6">
+            <FiMapPin />
+          </Icon>
           <Text fontSize="22px" mt="1" ml="3">
             {place}
           </Text>

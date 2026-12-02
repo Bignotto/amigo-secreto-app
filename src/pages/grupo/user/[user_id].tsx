@@ -4,13 +4,14 @@ import { useRouter } from "next/router";
 import { Text, Flex, Input, Button } from "@chakra-ui/react";
 import { Header } from "../../../components/Header";
 
-import { ref, set, get, child } from "@firebase/database";
+import { ref, set, get, child } from "firebase/database";
 import { database } from "../../../services/firebase";
 import { Friend } from "../../../hooks/IFriend";
+import { useLocalUser } from "../../../hooks/useLocalUser";
 
 export default function UserInfo() {
   const router = useRouter();
-  const [localUser, setLocalUser] = useState("");
+  const localUser = useLocalUser();
   const [name, setName] = useState("");
   const [shoeSize, setShoeSize] = useState("");
   const [size, setSize] = useState("");
@@ -18,22 +19,23 @@ export default function UserInfo() {
   const [dontLike, setDontLike] = useState("");
 
   useEffect(() => {
-    const userId = localStorage.getItem("ams_app_user");
+    if (localUser === undefined) return;
 
-    if (!userId) {
+    if (!localUser) {
       alert("Invalid Session: not userId");
       router.push("/");
+      return;
     }
-    setLocalUser(userId || "");
 
     async function fetchUserData() {
       const userRef = ref(database);
-      const userDataDatabase = await get(child(userRef, `users/${userId}`));
+      const userDataDatabase = await get(child(userRef, `users/${localUser}`));
 
       const loadedUser: Friend = userDataDatabase.val();
       if (!loadedUser) {
         alert("Invalid User: user id not found");
         router.push("/");
+        return;
       }
       setName(loadedUser.name);
       setShoeSize(loadedUser.shoeSize ?? "");
@@ -42,7 +44,7 @@ export default function UserInfo() {
       setDontLike(loadedUser.dontLike ?? "");
     }
     fetchUserData();
-  }, [router]);
+  }, [router, localUser]);
 
   const handleSaveUserInfo = async (event: FormEvent) => {
     event.preventDefault();
