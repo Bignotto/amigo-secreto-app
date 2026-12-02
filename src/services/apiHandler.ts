@@ -1,6 +1,6 @@
 // Server-only helpers shared by the API routes.
 import type { NextApiRequest, NextApiResponse } from "next";
-import { adminAuth } from "./firebaseAdmin";
+import { adminAuth, adminDb } from "./firebaseAdmin";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -14,12 +14,14 @@ type Handler = (
   uid: string
 ) => Promise<void>;
 
-// Wraps a route: checks the method, verifies the Firebase ID token and turns
+// Wraps a route: checks the method(s), verifies the Firebase ID token and turns
 // ApiError into a JSON { error } response.
-export function withUser(method: string, handler: Handler) {
+export function withUser(methods: string | string[], handler: Handler) {
+  const allowed = Array.isArray(methods) ? methods : [methods];
   return async (req: NextApiRequest, res: NextApiResponse) => {
     try {
-      if (req.method !== method) throw new ApiError(405, "Método inválido.");
+      if (!allowed.includes(req.method ?? ""))
+        throw new ApiError(405, "Método inválido.");
 
       const token = req.headers.authorization?.replace(/^Bearer /, "");
       if (!token) throw new ApiError(401, "Sessão inválida.");
@@ -50,4 +52,13 @@ export function text(value: unknown, max = 100) {
 
 export function groupIdFrom(req: NextApiRequest) {
   return String(req.query.group_id ?? "").toUpperCase();
+}
+
+// Loads a group and checks that the caller owns it.
+export async function ownedGroup(groupId: string, uid: string, action: string) {
+  const group = await adminDb.ref(`groups/${groupId}`).get();
+  if (!group.exists()) throw new ApiError(404, "Grupo não encontrado.");
+  if (group.val().ownerUid !== uid)
+    throw new ApiError(403, `Só quem criou o grupo pode ${action}.`);
+  return group.val();
 }

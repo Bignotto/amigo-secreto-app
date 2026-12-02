@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Flex, Icon, Text } from "@chakra-ui/react";
+import { Button, Flex, Icon, Link, Text } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
 
 import { useAuth } from "../contexts/AuthContext";
@@ -22,8 +22,15 @@ export function AccountBox() {
         <Text color="gray.300" truncate>
           Grupos salvos na conta {email}
         </Text>
-        <Button variant="plain" size="sm" color="blue.300" onClick={signOut}>
-          Sair
+        <Button
+          variant="outline"
+          size="xs"
+          borderColor="gray.600"
+          color="gray.200"
+          flexShrink={0}
+          onClick={signOut}
+        >
+          Sair da conta
         </Button>
       </Flex>
     );
@@ -41,6 +48,9 @@ export function AccountBox() {
         </Icon>
         Entrar com Google
       </Button>
+      <Link href="/privacidade" fontSize="xs" color="gray.400" alignSelf="center">
+        Como usamos seus dados
+      </Link>
     </Flex>
   );
 }

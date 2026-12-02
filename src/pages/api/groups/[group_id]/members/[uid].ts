@@ -2,6 +2,7 @@ import { adminDb } from "../../../../../services/firebaseAdmin";
 import {
   ApiError,
   groupIdFrom,
+  ownedGroup,
   withUser,
 } from "../../../../../services/apiHandler";
 
@@ -10,11 +11,7 @@ export default withUser("DELETE", async (req, res, uid) => {
   const id = groupIdFrom(req);
   const target = String(req.query.uid ?? "");
 
-  const group = await adminDb.ref(`groups/${id}`).get();
-  if (!group.exists()) throw new ApiError(404, "Grupo não encontrado.");
-  const { ownerUid, drawnAt } = group.val();
-  if (ownerUid !== uid)
-    throw new ApiError(403, "Só quem criou o grupo pode remover participantes.");
+  const { ownerUid, drawnAt } = await ownedGroup(id, uid, "remover participantes");
   if (drawnAt) throw new ApiError(409, "O grupo já foi sorteado.");
   if (target === ownerUid)
     throw new ApiError(400, "O dono do grupo não pode ser removido.");
