@@ -92,6 +92,14 @@ const Home: NextPage = () => {
             Entrar no grupo
           </Button>
         </Flex>
+        <Flex mt="16" gap="4" fontSize="sm">
+          <Link href="/instructions" color="gray.400">
+            Como funciona
+          </Link>
+          <Link href="/privacidade" color="gray.400">
+            Política de privacidade
+          </Link>
+        </Flex>
       </Flex>
     </Flex>
   );

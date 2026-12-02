@@ -134,6 +134,11 @@ const Instructions: NextPage = () => {
             <strong>Nome, data e local do grupo:</strong> quem tiver o código do
             convite.
           </Text>
+          <Link asChild color="blue.300">
+            <NextLink href="/privacidade">
+              Leia a política de privacidade completa
+            </NextLink>
+          </Link>
         </Section>
 
         <Section title="Dúvidas frequentes">
