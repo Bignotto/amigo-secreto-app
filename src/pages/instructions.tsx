@@ -1,62 +1,176 @@
+import { ReactNode, useState } from "react";
 import { NextPage } from "next";
-import { Flex, Text } from "@chakra-ui/react";
-import { Header } from "../components/Header";
+import NextLink from "next/link";
+import { Button, Flex, Heading, Link, Text } from "@chakra-ui/react";
 
-const Instructions: NextPage = () => {
+import { Header } from "../components/Header";
+import { resetHelp } from "../components/HelpBox";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Flex align="center" justify="center">
+    <Flex as="section" flexDir="column" gap="2" mt="8">
+      <Heading as="h2" size="md" color="orange.300">
+        {title}
+      </Heading>
+      {children}
+    </Flex>
+  );
+}
+
+function Step({ n, children }: { n: number; children: ReactNode }) {
+  return (
+    <Flex gap="3" align="flex-start">
       <Flex
-        w={["95vw", "25vw"]}
+        flexShrink={0}
+        boxSize="6"
         align="center"
         justify="center"
-        flexDir="column"
+        borderRadius="full"
+        bg="blue.600"
+        fontSize="sm"
+        fontWeight="bold"
       >
-        <Header />
-        <Text fontWeight="bold">
-          Faça o sorteio do seu grupo de Amigo Secreto.
-        </Text>
-        <br />
-        <Text>
-          Não é preciso criar uma conta, confirmar endereço de email ou decorar
-          uma senha.
-        </Text>
-        <br />
+        {n}
+      </Flex>
+      <Text>{children}</Text>
+    </Flex>
+  );
+}
 
-        <Text>O Amigo Secreto faz o sorteio pra você, on line.</Text>
-        <br />
+function Question({ q, children }: { q: string; children: ReactNode }) {
+  return (
+    <Flex flexDir="column" gap="1" mt="2">
+      <Text fontWeight="bold">{q}</Text>
+      <Text color="gray.200">{children}</Text>
+    </Flex>
+  );
+}
 
-        <Text>
-          Para criar o seu Amigo Secreto, comece dando um nome para o seu grupo.
-          Depois você pode dizer quando será a revelação, onde será a festa e
-          pode sugerir o valor médio para os presentes. Você vai precisar criar
-          uma senha bem simples para seus amigos entrarem.
-        </Text>
-        <br />
+const Instructions: NextPage = () => {
+  const [helpReset, setHelpReset] = useState(false);
 
-        <Text>
-          Agora que o grupo foi criado, envie o código de convite e a senha para
-          seus amigos entrarem no grupo.
+  return (
+    <Flex align="center" justify="center" flexDir="column" mb="20">
+      <Header />
+      <Flex w={["95vw", "25vw"]} flexDir="column">
+        <Heading as="h1" size="xl" mt="4">
+          Como funciona
+        </Heading>
+        <Text mt="2">
+          O Amigo Secreto faz o sorteio do seu grupo pela internet. Ninguém
+          precisa instalar aplicativo, criar conta ou confirmar e-mail, e cada
+          pessoa vê só quem ela tirou.
         </Text>
-        <br />
 
-        <Text>
-          Depois que todos entraram você pode realizar o sorteio do grupo.
-        </Text>
-        <br />
+        <Section title="Para quem organiza">
+          <Step n={1}>
+            Na tela inicial, dê um nome ao grupo e toque em &quot;Criar
+            Grupo&quot;.
+          </Step>
+          <Step n={2}>
+            Diga seu nome e invente uma senha simples. Se quiser, informe a
+            data, o horário, o local da revelação e o valor dos presentes.
+          </Step>
+          <Step n={3}>
+            Envie o código do convite e a senha para seus amigos, por exemplo
+            pelo WhatsApp.
+          </Step>
+          <Step n={4}>
+            Quando todos tiverem entrado, toque em &quot;Sortear grupo&quot;. São
+            precisos pelo menos 3 participantes, e depois do sorteio ninguém
+            mais pode entrar.
+          </Step>
+        </Section>
 
-        <Text>
-          Clique no botão Ver meu Amigo Secreto para ver quem você tirou no
-          sorteio!
-        </Text>
-        <br />
+        <Section title="Para quem foi convidado">
+          <Step n={1}>
+            Na tela inicial, digite o código do convite em &quot;Entrar no
+            grupo&quot;.
+          </Step>
+          <Step n={2}>
+            Informe seu nome e a senha que você recebeu de quem organizou.
+          </Step>
+          <Step n={3}>
+            Toque em &quot;conte mais sobre você&quot; e diga seu tamanho, o
+            número que calça e do que gosta ou não gosta. Isso ajuda quem te
+            tirar a escolher o presente.
+          </Step>
+          <Step n={4}>
+            Depois do sorteio, volte ao grupo e toque em &quot;Ver meu Amigo
+            Secreto&quot;.
+          </Step>
+        </Section>
 
-        <Text>
-          Seus grupos ficam salvos neste navegador, na lista &quot;Meus
-          grupos&quot; da tela inicial. Você pode voltar quando quiser para ver
-          quem tirou ou participar de vários grupos ao mesmo tempo. Se entrar
-          com o Google, seus grupos ficam guardados na sua conta e você pode
-          acessá-los de qualquer aparelho.
-        </Text>
+        <Section title="Seus grupos ficam salvos">
+          <Text>
+            Os grupos que você cria ou dos quais participa aparecem em
+            &quot;Meus grupos&quot;, na tela inicial. Você pode participar de
+            vários ao mesmo tempo e voltar quando quiser para ver quem tirou.
+          </Text>
+          <Text>
+            Sem login, eles ficam guardados neste navegador. Se você limpar os
+            dados do navegador ou trocar de aparelho, eles se perdem. Para
+            evitar isso, toque em &quot;Entrar com Google&quot;: seus grupos
+            passam a ficar na sua conta, e você os vê em qualquer aparelho em que
+            entrar com ela.
+          </Text>
+        </Section>
+
+        <Section title="Quem vê o quê">
+          <Text>
+            <strong>Quem você tirou:</strong> só você. Nem quem organizou o
+            grupo consegue ver o resultado dos outros.
+          </Text>
+          <Text>
+            <strong>Nome, participantes e suas dicas de presente:</strong> todos
+            os participantes do grupo.
+          </Text>
+          <Text>
+            <strong>Senha do grupo:</strong> só quem já está no grupo, para
+            poder convidar outras pessoas.
+          </Text>
+          <Text>
+            <strong>Nome, data e local do grupo:</strong> quem tiver o código do
+            convite.
+          </Text>
+        </Section>
+
+        <Section title="Dúvidas frequentes">
+          <Question q="Alguém entrou com o nome errado ou por engano.">
+            Antes do sorteio, quem organizou pode remover a pessoa tocando no X
+            ao lado do nome. Ela pode entrar de novo com o nome certo.
+          </Question>
+          <Question q="Alguém ainda não entrou e o sorteio já foi feito.">
+            Depois do sorteio o grupo fica fechado. Será preciso criar um grupo
+            novo com todos.
+          </Question>
+          <Question q="Troquei de celular e meus grupos sumiram.">
+            Se você tinha entrado com o Google, entre com a mesma conta no
+            celular novo e eles voltam. Sem login, os grupos ficam presos ao
+            navegador antigo.
+          </Question>
+          <Question q="Perdi o código ou a senha do grupo.">
+            Peça a quem organizou ou a qualquer participante: o código e a senha
+            aparecem na página do grupo até o sorteio.
+          </Question>
+        </Section>
+
+        <Flex mt="10" gap="3" flexDir="column">
+          <Button
+            variant="outline"
+            borderColor="blue.600"
+            color="blue.300"
+            onClick={() => {
+              resetHelp();
+              setHelpReset(true);
+            }}
+          >
+            {helpReset ? "Pronto! As dicas vão aparecer de novo." : "Mostrar as dicas de novo"}
+          </Button>
+          <Link asChild color="blue.300" alignSelf="center">
+            <NextLink href="/">Voltar para o início</NextLink>
+          </Link>
+        </Flex>
       </Flex>
     </Flex>
   );

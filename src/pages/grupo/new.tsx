@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { Text, Flex, Input, Button } from "@chakra-ui/react";
 
 import { Header } from "../../components/Header";
+import { HelpBox } from "../../components/HelpBox";
 import { callApi } from "../../services/api";
 
 function NewGroupForm({ initialName }: { initialName: string }) {
@@ -112,6 +113,20 @@ const NewGroup: NextPage = () => {
       <Header />
       <Flex w={["95vw", "25vw"]} flexDir="column" mt="8">
         <Text fontFamily="Roboto">Ótimo! Vamos criar o seu grupo.</Text>
+        <HelpBox id="new-group" title="Criando o grupo">
+          <Text>
+            Só o nome do grupo, o seu nome e a senha são obrigatórios. Data,
+            horário, local e valor aparecem para todos os participantes.
+          </Text>
+          <Text>
+            A senha serve só para seus amigos entrarem no grupo. Use algo
+            simples, porque você vai enviá-la junto com o código do convite.
+          </Text>
+          <Text>
+            Você entra no grupo como organizador: é quem faz o sorteio e pode
+            remover participantes antes dele.
+          </Text>
+        </HelpBox>
         {router.isReady && (
           <NewGroupForm initialName={String(router.query.name ?? "")} />
         )}

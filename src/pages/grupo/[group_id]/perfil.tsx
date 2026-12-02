@@ -5,6 +5,7 @@ import { Text, Flex, Input, Button } from "@chakra-ui/react";
 import { ref, set } from "firebase/database";
 
 import { Header } from "../../../components/Header";
+import { HelpBox } from "../../../components/HelpBox";
 import { database } from "../../../services/firebase";
 import { useGroup } from "../../../hooks/useGroup";
 import { Member } from "../../../hooks/IGroup";
@@ -38,6 +39,16 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
   return (
     <Flex width="100%" as="form" flexDir="column" onSubmit={handleSaveUserInfo}>
       <Text>{me.name}, conte mais sobre você.</Text>
+      <HelpBox id="profile" title="Para que serve">
+        <Text>
+          Estas dicas ajudam quem te tirar a escolher o presente. Todos os
+          participantes deste grupo podem vê-las.
+        </Text>
+        <Text>
+          Elas valem só para este grupo. Se você participa de outros, pode
+          preencher dicas diferentes em cada um.
+        </Text>
+      </HelpBox>
       <Text mt="15" fontFamily="Roboto">
         Que número você calça?
       </Text>

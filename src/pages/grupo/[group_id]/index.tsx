@@ -11,6 +11,7 @@ import { Invite } from "../../../components/Invite";
 import { Group as GroupInfo } from "../../../components/Group";
 import { FriendsList } from "../../../components/FriendsList";
 import { FriendInfo } from "../../../components/Friend";
+import { HelpBox } from "../../../components/HelpBox";
 
 //PÁGINA DO GRUPO
 const Group: NextPage = () => {
@@ -70,6 +71,46 @@ const Group: NextPage = () => {
               time={group.time}
               place={group.where}
             />
+            {isDrawn ? (
+              <HelpBox id="group-drawn" title="O sorteio foi feito">
+                <Text>
+                  Só você vê quem tirou. Ninguém mais sabe, nem quem organizou o
+                  grupo.
+                </Text>
+                <Text>
+                  Toque em &quot;Ver meu Amigo Secreto&quot; para ver o nome e o
+                  que a pessoa contou que gosta. O grupo fica salvo em
+                  &quot;Meus grupos&quot;, na tela inicial.
+                </Text>
+              </HelpBox>
+            ) : isOwner ? (
+              <HelpBox id="group-owner" title="Você organiza este grupo">
+                <Text>
+                  Envie o código do convite e a senha acima para seus amigos.
+                  Eles entram pela tela inicial, em &quot;Entrar no grupo&quot;.
+                </Text>
+                <Text>
+                  Quando todos tiverem entrado, toque em &quot;Sortear
+                  grupo&quot;. São precisos pelo menos 3 participantes, e
+                  depois do sorteio ninguém mais pode entrar.
+                </Text>
+                <Text>
+                  Alguém entrou por engano? Use o X ao lado do nome para
+                  remover a pessoa antes do sorteio.
+                </Text>
+              </HelpBox>
+            ) : (
+              <HelpBox id="group-member" title="Aguardando o sorteio">
+                <Text>
+                  Quem organizou o grupo vai fazer o sorteio quando todos
+                  tiverem entrado. Volte aqui depois para ver quem você tirou.
+                </Text>
+                <Text>
+                  Enquanto isso, conte do que você gosta para ajudar quem te
+                  tirar a escolher o presente.
+                </Text>
+              </HelpBox>
+            )}
             {isDrawn && (
               <Flex flexDir="column" mb="3">
                 <Text>O sorteio foi realizado!</Text>

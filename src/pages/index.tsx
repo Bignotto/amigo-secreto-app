@@ -6,6 +6,7 @@ import { Flex, Button, Input, Text, Link } from "@chakra-ui/react";
 import HomeLogo from "../components/HomeLogo";
 import { MyGroups } from "../components/MyGroups";
 import { AccountBox } from "../components/AccountBox";
+import { HelpBox } from "../components/HelpBox";
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -45,6 +46,17 @@ const Home: NextPage = () => {
           </Text>
         </Flex>
         <Flex width="100%" flexDir="column">
+          <HelpBox id="home" title="Como funciona">
+            <Text>1. Crie um grupo e invente uma senha simples.</Text>
+            <Text>2. Envie o código do convite e a senha para seus amigos.</Text>
+            <Text>
+              3. Quando todos tiverem entrado, quem criou o grupo faz o sorteio.
+            </Text>
+            <Text>
+              4. Cada pessoa vê só quem ela tirou. Ninguém mais sabe, nem quem
+              organizou.
+            </Text>
+          </HelpBox>
           <MyGroups />
           <AccountBox />
         </Flex>
