@@ -5,6 +5,7 @@ import { Text, Flex, Input, Button } from "@chakra-ui/react";
 
 import { useGroup } from "../../../hooks/useGroup";
 import { Header } from "../../../components/Header";
+import { HelpBox } from "../../../components/HelpBox";
 import { Group as GroupInfo } from "../../../components/Group";
 import { callApi } from "../../../services/api";
 
@@ -63,6 +64,16 @@ const Invite: NextPage = () => {
                 flexDir="column"
                 onSubmit={handleJoinWithPassword}
               >
+                <HelpBox id="invite" title="Entrando no grupo">
+                  <Text>
+                    Use o nome pelo qual seus amigos te conhecem. É ele que
+                    aparece para quem te tirar no sorteio.
+                  </Text>
+                  <Text>
+                    A senha foi enviada por quem organizou o grupo, junto com o
+                    código do convite.
+                  </Text>
+                </HelpBox>
                 <Text mt="5" fontFamily="Roboto">
                   Como você se chama?
                 </Text>
