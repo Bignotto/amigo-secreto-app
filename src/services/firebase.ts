@@ -1,4 +1,5 @@
 import { initializeApp, getApps } from "firebase/app";
+import { Auth, getAuth } from "firebase/auth";
 import { Database, getDatabase } from "firebase/database";
 
 const clientCredentials = {
@@ -13,10 +14,12 @@ const clientCredentials = {
 
 let firebase;
 let database: Database;
+let auth: Auth;
 
 if (typeof window !== "undefined" && !getApps().length) {
   firebase = initializeApp(clientCredentials);
   database = getDatabase(firebase);
+  auth = getAuth(firebase);
 }
 
-export { firebase, database };
+export { firebase, database, auth };

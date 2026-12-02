@@ -51,9 +51,9 @@ const Instructions: NextPage = () => {
         <br />
 
         <Text>
-          Tire um print da tela com o seu amigo secreto. O AmigoSecretoApp não
-          guarda suas informações por muito tempo e você não terá como recuperar
-          o resultado do sorteio mais tarde.
+          Seus grupos ficam salvos neste navegador, na lista &quot;Meus
+          grupos&quot; da tela inicial. Você pode voltar quando quiser para ver
+          quem tirou ou participar de vários grupos ao mesmo tempo.
         </Text>
       </Flex>
     </Flex>
