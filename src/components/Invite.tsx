@@ -79,7 +79,13 @@ export function Invite(props: InviteProps) {
           </Text>
         </Flex>
         <Flex gap="2" mb="4">
-          <Button flex="1" bg="green.600" color="white" onClick={handleShare}>
+          <Button
+            flex="1"
+            bg="green.600"
+            color="white"
+            _hover={{ bg: "green.700" }}
+            onClick={handleShare}
+          >
             <Icon boxSize="4">
               <FiShare2 />
             </Icon>
@@ -89,6 +95,7 @@ export function Invite(props: InviteProps) {
             variant="outline"
             borderColor="gray.300"
             color="gray.800"
+            _hover={{ bg: "gray.100" }}
             onClick={handleCopy}
           >
             <Icon boxSize="4">
