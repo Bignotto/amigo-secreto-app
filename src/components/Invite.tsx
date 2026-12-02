@@ -22,7 +22,7 @@ export function Invite({ code, pass }: InviteProps) {
         <Flex justify="center">
           <Text
             fontFamily="Roboto Mono"
-            fontSize="52"
+            fontSize="52px"
             color="black"
             fontWeight="bold"
           >

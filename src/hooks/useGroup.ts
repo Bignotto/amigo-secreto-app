@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { database } from "../services/firebase";
-import { ref, onValue, off, set } from "firebase/database";
+import { ref, onValue, set } from "firebase/database";
 import { GroupAmigoSecreto } from "./IGroup";
 import { Friend } from "./IFriend";
 
@@ -16,17 +16,15 @@ export function useGroup(groupId: string) {
 
     const groupRef = ref(database, `groups/${groupId}`);
 
-    onValue(groupRef, (group) => {
+    // onValue's unsubscribe only removes this listener; off(groupRef) would
+    // also remove other components' listeners on the same group
+    return onValue(groupRef, (group) => {
       const databaseGroup: GroupAmigoSecreto = group.val();
 
       setGroup(databaseGroup || { name: "Not Found" });
       setFriends(databaseGroup?.friends || []);
       setResult(databaseGroup?.result || []);
     });
-
-    return () => {
-      off(groupRef);
-    };
   }, [groupId]);
 
   async function removeFriend(friendId: string) {
