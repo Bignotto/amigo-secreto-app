@@ -5,6 +5,7 @@ import { Flex, Button, Input, Text, Link } from "@chakra-ui/react";
 
 import HomeLogo from "../components/HomeLogo";
 import { MyGroups } from "../components/MyGroups";
+import { AccountBox } from "../components/AccountBox";
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -45,6 +46,7 @@ const Home: NextPage = () => {
         </Flex>
         <Flex width="100%" flexDir="column">
           <MyGroups />
+          <AccountBox />
         </Flex>
         <Flex
           width="100%"

@@ -53,7 +53,9 @@ const Instructions: NextPage = () => {
         <Text>
           Seus grupos ficam salvos neste navegador, na lista &quot;Meus
           grupos&quot; da tela inicial. Você pode voltar quando quiser para ver
-          quem tirou ou participar de vários grupos ao mesmo tempo.
+          quem tirou ou participar de vários grupos ao mesmo tempo. Se entrar
+          com o Google, seus grupos ficam guardados na sua conta e você pode
+          acessá-los de qualquer aparelho.
         </Text>
       </Flex>
     </Flex>
