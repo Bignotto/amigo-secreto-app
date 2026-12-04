@@ -1,5 +1,6 @@
 import { adminAuth, adminDb } from "../../../services/firebaseAdmin";
 import { ApiError, withUser } from "../../../services/apiHandler";
+import { moveMemberUpdates } from "../../../services/membership";
 
 // POST /api/account/merge { anonymousToken }
 // Called right after signing into an existing Google account from a browser
@@ -18,46 +19,25 @@ export default withUser("POST", async (req, res, to) => {
     return;
   }
 
-  const groups: Record<string, object> =
-    (await adminDb.ref(`userGroups/${from}`).get()).val() ?? {};
+  const groupIds = Object.keys(
+    (await adminDb.ref(`userGroups/${from}`).get()).val() ?? {}
+  );
   const updates: Record<string, unknown> = {};
   let skipped = 0;
 
-  for (const [groupId, info] of Object.entries(groups)) {
-    const [member, alreadyMember, group, draws] = await Promise.all([
-      adminDb.ref(`members/${groupId}/${from}`).get(),
-      adminDb.ref(`members/${groupId}/${to}`).get(),
-      adminDb.ref(`groups/${groupId}`).get(),
-      adminDb.ref(`draws/${groupId}`).get(),
-    ]);
-
+  for (const groupId of groupIds) {
+    const moved = await moveMemberUpdates(groupId, from, to);
     // The Google account is in this group too: keeping both memberships
     // under one uid is impossible, so leave this one as it is.
-    if (alreadyMember.exists() || !member.exists()) {
+    if (!moved) {
       skipped++;
       continue;
     }
-
-    updates[`members/${groupId}/${to}`] = member.val();
-    updates[`members/${groupId}/${from}`] = null;
-    updates[`userGroups/${to}/${groupId}`] = info;
-    updates[`userGroups/${from}/${groupId}`] = null;
-    if (group.val()?.ownerUid === from)
-      updates[`groups/${groupId}/ownerUid`] = to;
-
-    if (draws.exists()) {
-      const swap = (uid: string) => (uid === from ? to : uid);
-      const moved = Object.fromEntries(
-        Object.entries(draws.val() as Record<string, string>).map(
-          ([giver, receiver]) => [swap(giver), swap(receiver)]
-        )
-      );
-      updates[`draws/${groupId}`] = moved;
-    }
+    Object.assign(updates, moved);
   }
 
   if (Object.keys(updates).length) await adminDb.ref().update(updates);
   if (!skipped) await adminAuth.deleteUser(from).catch(() => {});
 
-  res.status(200).json({ moved: Object.keys(groups).length - skipped, skipped });
+  res.status(200).json({ moved: groupIds.length - skipped, skipped });
 });

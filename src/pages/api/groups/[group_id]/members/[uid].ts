@@ -19,6 +19,7 @@ export default withUser("DELETE", async (req, res, uid) => {
   await adminDb.ref().update({
     [`members/${id}/${target}`]: null,
     [`userGroups/${target}/${id}`]: null,
+    [`memberSecrets/${id}/${target}`]: null,
   });
 
   res.status(200).json({ ok: true });

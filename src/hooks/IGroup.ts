@@ -25,6 +25,16 @@ export interface Member {
   profile?: Profile;
 }
 
+// recoveryRequests/{groupId}/{requesterUid}: someone who lost access asks to
+// become `memberUid` again. Readable by the requester and the organizer.
+export interface RecoveryRequest {
+  requester: string;
+  memberUid: string;
+  memberName: string;
+  requestedAt: number;
+  status: "pending" | "rejected";
+}
+
 // userGroups/{uid}/{groupId}: readable only by that user
 export interface UserGroup {
   id: string;
