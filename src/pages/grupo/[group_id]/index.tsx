@@ -12,6 +12,7 @@ import { Group as GroupInfo } from "../../../components/Group";
 import { FriendsList } from "../../../components/FriendsList";
 import { FriendInfo } from "../../../components/Friend";
 import { HelpBox } from "../../../components/HelpBox";
+import { RecoveryRequests } from "../../../components/RecoveryRequests";
 
 //PÁGINA DO GRUPO
 const Group: NextPage = () => {
@@ -77,6 +78,7 @@ const Group: NextPage = () => {
           <Text>Carregando...</Text>
         ) : (
           <>
+            {isOwner && <RecoveryRequests groupId={id ?? ""} isDrawn={isDrawn} />}
             {!isDrawn && (
               <Invite
                 code={id ?? ""}

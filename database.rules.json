@@ -39,6 +39,15 @@
       }
     },
 
+    "recoveryRequests": {
+      "$groupId": {
+        ".read": "auth != null && root.child('groups').child($groupId).child('ownerUid').val() === auth.uid",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+
     "userGroups": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"

@@ -8,6 +8,10 @@ import { Header } from "../../../components/Header";
 import { HelpBox } from "../../../components/HelpBox";
 import { Group as GroupInfo } from "../../../components/Group";
 import { callApi } from "../../../services/api";
+import {
+  RecoverAccess,
+  useMyRecoveryRequest,
+} from "../../../components/RecoverAccess";
 
 const Invite: NextPage = () => {
   const router = useRouter();
@@ -19,6 +23,8 @@ const Invite: NextPage = () => {
   const [joining, setJoining] = useState(false);
 
   const { group, me, isDrawn } = useGroup(code);
+  const recoveryRequest = useMyRecoveryRequest(code);
+  const waitingRecovery = recoveryRequest?.status === "pending";
 
   // Already a member: go straight to the group
   useEffect(() => {
@@ -53,7 +59,7 @@ const Invite: NextPage = () => {
               time={group.time}
               place={group.where}
             />
-            {isDrawn ? (
+            {waitingRecovery ? null : isDrawn ? (
               <Text>
                 Este grupo já foi sorteado e não aceita novos participantes.
               </Text>
@@ -96,6 +102,7 @@ const Invite: NextPage = () => {
                 </Button>
               </Flex>
             )}
+            <RecoverAccess groupId={code ?? ""} request={recoveryRequest} />
           </>
         )}
       </Flex>
