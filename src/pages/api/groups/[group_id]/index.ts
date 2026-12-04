@@ -25,6 +25,7 @@ export default withUser(["PATCH", "DELETE"], async (req, res, uid) => {
       [`draws/${id}`]: null,
       [`joinAttempts/${id}`]: null,
       [`recoveryRequests/${id}`]: null,
+      [`memberSecrets/${id}`]: null,
     };
     for (const member of memberUids) updates[`userGroups/${member}/${id}`] = null;
     await adminDb.ref().update(updates);

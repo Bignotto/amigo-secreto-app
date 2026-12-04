@@ -1,5 +1,5 @@
 // Server-only helpers for group membership, shared by the API routes.
-import { createHash } from "crypto";
+import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import type { NextApiRequest } from "next";
 import { adminDb } from "./firebaseAdmin";
 import { ApiError } from "./apiHandler";
@@ -64,17 +64,42 @@ export async function checkGroupPassword(
   return attemptsPath;
 }
 
+// memberSecrets/{groupId}/{uid}/accessToken: secret of each participant's
+// personal access link (/grupo/{id}/voltar#token). Server-only: the database
+// rules deny it to every client.
+export async function accessTokenFor(groupId: string, uid: string) {
+  const ref = adminDb.ref(`memberSecrets/${groupId}/${uid}/accessToken`);
+  const result = await ref.transaction((current: string | null) =>
+    current ?? randomBytes(18).toString("base64url")
+  );
+  return result.snapshot.val() as string;
+}
+
+// The participant whose access link uses `token`, if any.
+export async function memberByAccessToken(groupId: string, token: string) {
+  const secrets: Record<string, { accessToken?: string }> =
+    (await adminDb.ref(`memberSecrets/${groupId}`).get()).val() ?? {};
+  const given = Buffer.from(token);
+  for (const [uid, { accessToken }] of Object.entries(secrets)) {
+    const expected = Buffer.from(accessToken ?? "");
+    if (expected.length === given.length && timingSafeEqual(expected, given))
+      return uid;
+  }
+  return null;
+}
+
 // Database updates that move one member of a group from uid `from` to uid
 // `to`: membership and profile, "Meus grupos" entry, ownership and draw
 // results in both directions. Returns null when `from` is not a member or
 // `to` already is (one uid can't hold two memberships of the same group).
 export async function moveMemberUpdates(groupId: string, from: string, to: string) {
-  const [member, alreadyMember, userGroup, group, draws] = await Promise.all([
+  const [member, alreadyMember, userGroup, group, draws, secret] = await Promise.all([
     adminDb.ref(`members/${groupId}/${from}`).get(),
     adminDb.ref(`members/${groupId}/${to}`).get(),
     adminDb.ref(`userGroups/${from}/${groupId}`).get(),
     adminDb.ref(`groups/${groupId}`).get(),
     adminDb.ref(`draws/${groupId}`).get(),
+    adminDb.ref(`memberSecrets/${groupId}/${from}`).get(),
   ]);
   if (!member.exists() || alreadyMember.exists()) return null;
 
@@ -82,6 +107,9 @@ export async function moveMemberUpdates(groupId: string, from: string, to: strin
     [`members/${groupId}/${to}`]: member.val(),
     [`members/${groupId}/${from}`]: null,
     [`userGroups/${from}/${groupId}`]: null,
+    // The personal access link keeps working after the move
+    [`memberSecrets/${groupId}/${to}`]: secret.val(),
+    [`memberSecrets/${groupId}/${from}`]: null,
   };
   updates[`userGroups/${to}/${groupId}`] = userGroup.exists()
     ? userGroup.val()

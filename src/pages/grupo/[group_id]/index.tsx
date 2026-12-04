@@ -13,6 +13,8 @@ import { FriendsList } from "../../../components/FriendsList";
 import { FriendInfo } from "../../../components/Friend";
 import { HelpBox } from "../../../components/HelpBox";
 import { RecoveryRequests } from "../../../components/RecoveryRequests";
+import { AccessLink } from "../../../components/AccessLink";
+import { useAuth } from "../../../contexts/AuthContext";
 
 //PÁGINA DO GRUPO
 const Group: NextPage = () => {
@@ -24,6 +26,7 @@ const Group: NextPage = () => {
   const id = router.query.group_id?.toString().toUpperCase();
   const { group, members, password, me, drawnMember, isOwner, isDrawn } =
     useGroup(id);
+  const { isAnonymous } = useAuth();
 
   // Not a member (or was removed): send to the invite page
   useEffect(() => {
@@ -151,6 +154,10 @@ const Group: NextPage = () => {
                   </>
                 )}
               </Flex>
+            )}
+
+            {isAnonymous && (
+              <AccessLink groupId={id ?? ""} groupName={group.name} />
             )}
 
             <Button

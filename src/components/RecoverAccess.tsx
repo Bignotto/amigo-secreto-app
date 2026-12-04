@@ -169,8 +169,9 @@ export function RecoverAccess({ groupId, request }: RecoverAccessProps) {
             </Button>
           ))}
           <Text fontSize="xs" color="gray.400">
-            Você organizou o grupo e perdeu o acesso? Escreva para o suporte,
-            pelo e-mail na página de privacidade.
+            Você organizou o grupo e perdeu o acesso? Abra o seu link de acesso
+            pessoal, se você o guardou, ou escreva para o suporte pelo e-mail
+            na página de privacidade.
           </Text>
         </>
       )}

@@ -20,6 +20,7 @@ export default withUser("POST", async (req, res, uid) => {
   await adminDb.ref().update({
     [`members/${id}/${uid}`]: null,
     [`userGroups/${uid}/${id}`]: null,
+    [`memberSecrets/${id}/${uid}`]: null,
   });
 
   res.status(200).json({ ok: true });
