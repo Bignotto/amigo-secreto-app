@@ -10,6 +10,7 @@ interface FriendsListProps {
   members: Member[];
   ownerUid: string;
   canRemove: boolean;
+  flagged?: Set<string>; // uids with a name similar to someone else's
 }
 
 export function FriendsList({
@@ -18,6 +19,7 @@ export function FriendsList({
   members,
   ownerUid,
   canRemove,
+  flagged,
 }: FriendsListProps) {
   const handleRemoveFriend = async (member: Member) => {
     if (!confirm(`Remover ${member.name} do grupo?`)) return;
@@ -43,7 +45,14 @@ export function FriendsList({
           pl="3"
           justify="space-between"
         >
-          <Text>{member.name}</Text>
+          <Flex align="center" gap="2" minW="0">
+            <Text truncate>{member.name}</Text>
+            {flagged?.has(member.uid) && (
+              <Text fontSize="xs" color="yellow.300" flexShrink={0}>
+                nome repetido?
+              </Text>
+            )}
+          </Flex>
           {member.uid === ownerUid ? (
             <Icon boxSize="4" mr="3">
               <FiAward />

@@ -15,6 +15,7 @@ import { HelpBox } from "../../../components/HelpBox";
 import { RecoveryRequests } from "../../../components/RecoveryRequests";
 import { AccessLink } from "../../../components/AccessLink";
 import { useAuth } from "../../../contexts/AuthContext";
+import { similarNameGroups } from "../../../services/duplicates";
 
 //PÁGINA DO GRUPO
 const Group: NextPage = () => {
@@ -28,13 +29,23 @@ const Group: NextPage = () => {
     useGroup(id);
   const { isAnonymous } = useAuth();
 
+  // Before the draw, warn the organizer about people who may have joined twice
+  const duplicates = isOwner && !isDrawn && members ? similarNameGroups(members) : [];
+  const flagged = new Set(duplicates.flat().map((member) => member.uid));
+  const duplicateList = duplicates
+    .map((group) => group.map((member) => member.name).join(" e "))
+    .join("; ");
+
   // Not a member (or was removed): send to the invite page
   useEffect(() => {
     if (group && members === null) router.replace(`/grupo/invite/${id}`);
   }, [group, members, id, router]);
 
   const handleDrawGroup = async () => {
-    if (!confirm("Sortear o grupo? Depois disso ninguém mais pode entrar."))
+    const warning = duplicates.length
+      ? `Atenção: ${duplicateList} podem ser a mesma pessoa. Se for, remova o nome que sobrou antes, senão alguém vai tirar uma pessoa que não existe.\n\n`
+      : "";
+    if (!confirm(`${warning}Sortear o grupo? Depois disso ninguém mais pode entrar.`))
       return;
     setDrawing(true);
     try {
@@ -168,6 +179,18 @@ const Group: NextPage = () => {
               {me.name}, conte mais sobre você!
             </Button>
 
+            {duplicates.length > 0 && (
+              <Flex mt="3" p="3" flexDir="column" gap="1" bg="yellow.900" borderRadius="6">
+                <Text fontWeight="bold">Alguém entrou duas vezes?</Text>
+                <Text fontSize="sm" color="gray.200">
+                  {duplicateList}: nomes parecidos. Pode ser a mesma pessoa que
+                  entrou de novo por outro navegador. Confirme com ela e remova
+                  o nome que sobrou (no X da lista) antes de sortear. Senão,
+                  alguém vai tirar uma pessoa que não existe.
+                </Text>
+              </Flex>
+            )}
+
             {isOwner && !isDrawn && (
               <Button
                 width="100%"
@@ -198,6 +221,7 @@ const Group: NextPage = () => {
               members={members}
               ownerUid={group.ownerUid}
               canRemove={isOwner && !isDrawn}
+              flagged={flagged}
             />
 
             {!isOwner && !isDrawn && (
