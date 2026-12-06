@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { Flex, Heading, Link, Text } from "@chakra-ui/react";
 
 import { Header } from "../components/Header";
+import { Page } from "../components/ui";
 import {
   CONTACT_EMAIL,
   PRIVACY_UPDATED_AT,
@@ -14,7 +15,7 @@ import {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Flex as="section" flexDir="column" gap="2" mt="8">
-      <Heading as="h2" size="md" color="berry.700">
+      <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="21px" color="berry.700">
         {title}
       </Heading>
       {children}
@@ -38,10 +39,10 @@ const Privacy: NextPage = () => {
   );
 
   return (
-    <Flex align="center" justify="center" flexDir="column" mb="20">
+    <Flex flexDir="column">
       <Header />
-      <Flex w={["95vw", "25vw"]} flexDir="column">
-        <Heading as="h1" size="xl" mt="4">
+      <Page gap="0" pt="2" fontSize="16px">
+        <Heading as="h1" fontFamily="heading" fontWeight="700" fontSize="32px" lineHeight="1.1" color="pine.600">
           Política de privacidade
         </Heading>
         <Text mt="1" fontSize="sm" color="fg.muted">
@@ -160,7 +161,7 @@ const Privacy: NextPage = () => {
         <Link asChild color="pine.600" alignSelf="center" mt="10">
           <NextLink href="/">Voltar para o início</NextLink>
         </Link>
-      </Flex>
+      </Page>
     </Flex>
   );
 };

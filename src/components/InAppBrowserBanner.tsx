@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
-import { Button, Flex, Text } from "@chakra-ui/react";
+import { Button, Flex, Grid, Text } from "@chakra-ui/react";
 
 import {
   detectInAppBrowser,
@@ -62,43 +62,63 @@ export function InAppBrowserBanner() {
   };
 
   return (
-    <Flex w="100%" justify="center" bg="gold.100" borderWidth="1px" borderColor="gold.300" color="gold.900">
-      <Flex w={["95vw", "25vw"]} py="3" flexDir="column" gap="2">
-        <Text fontWeight="bold">Abra no {browser} para não perder seus grupos</Text>
-        <Text fontSize="sm" color="fg.muted">
-          Você está {where}. O que você fizer aqui fica salvo só dentro dele e
-          pode sumir quando você voltar ao site por outro caminho.
-        </Text>
-        {platform === "ios" ? (
-          <Text fontSize="sm" color="fg.muted">
-            Toque no menu (⋯ ou o ícone de compartilhar) e escolha &quot;Abrir
-            no Safari&quot;, ou copie o link e cole no Safari.
-          </Text>
-        ) : platform === "android" ? (
-          <Text fontSize="sm" color="fg.muted">
-            Toque em &quot;Abrir no Chrome&quot;. Se não funcionar, use o menu
-            (⋮) e escolha &quot;Abrir no navegador&quot;.
-          </Text>
-        ) : null}
-        <Flex gap="2" wrap="wrap">
-          {platform === "android" && (
-            <Button
-              size="sm"
-              colorPalette="pine"
-              onClick={() => {
-                window.location.href = openInChromeUrl(window.location.href);
-              }}
-            >
-              Abrir no Chrome
-            </Button>
-          )}
-          <Button size="sm" variant="outline" borderColor="border.input" onClick={handleCopy}>
+    <Flex
+      as="aside"
+      aria-label="Aviso sobre o navegador"
+      w="100%"
+      bg="gold.100"
+      borderBottomWidth="1px"
+      borderColor="gold.300"
+      color="gold.900"
+    >
+      <Flex w="100%" maxW="440px" mx="auto" px="5" pt="5" pb="18px" flexDir="column" gap="2.5">
+        <Flex gap="3" align="flex-start">
+          <Flex flexShrink={0} mt="0.5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3l10 18H2z" />
+              <path d="M12 10v5M12 18v.5" />
+            </svg>
+          </Flex>
+          <Flex flexDir="column" gap="1.5" fontSize="15px" lineHeight="1.45">
+            <Text as="h2" fontFamily="body" fontWeight="800" fontSize="18px" lineHeight="1.3">
+              Abra no {browser} para não perder seus grupos
+            </Text>
+            <Text>
+              Você está {where}. O que fizer aqui fica salvo só dentro dele e
+              pode sumir quando você voltar ao site por outro caminho.
+            </Text>
+            {platform === "ios" ? (
+              <Text>
+                Toque no menu (⋯ ou o ícone de compartilhar) e escolha
+                &quot;Abrir no Safari&quot;, ou copie o link e cole no Safari.
+              </Text>
+            ) : platform === "android" ? (
+              <Text>
+                Se o botão não funcionar, use o menu ⋮ e escolha &quot;Abrir no
+                navegador&quot;.
+              </Text>
+            ) : null}
+          </Flex>
+        </Flex>
+        {platform === "android" && (
+          <Button
+            h="54px"
+            mt="1"
+            onClick={() => {
+              window.location.href = openInChromeUrl(window.location.href);
+            }}
+          >
+            Abrir no Chrome
+          </Button>
+        )}
+        <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap="2.5">
+          <Button size="md" variant="outline" borderColor="gold.400" color="gold.900" _hover={{ bg: "gold.200" }} onClick={handleCopy}>
             {copied ? "Link copiado!" : "Copiar link"}
           </Button>
-          <Button size="sm" variant="plain" color="fg.muted" onClick={handleDismiss}>
+          <Button size="md" variant="plain" color="gold.900" textDecoration="underline" onClick={handleDismiss}>
             Continuar aqui
           </Button>
-        </Flex>
+        </Grid>
       </Flex>
     </Flex>
   );
