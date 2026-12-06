@@ -1,5 +1,7 @@
-import { FormEvent, useState } from "react";
-import { Text, Flex, Input, Button } from "@chakra-ui/react";
+import { FormEvent, ReactNode, useState } from "react";
+import { Button, chakra, Flex, Grid, Input, Text } from "@chakra-ui/react";
+
+import { Field } from "./ui";
 
 export interface GroupFormValues {
   name: string;
@@ -16,8 +18,46 @@ interface GroupFormProps {
   // Creating asks for the organizer's name; editing doesn't
   askOwnerName: boolean;
   passwordLabel: string;
+  passwordHint: string;
   submitLabel: string;
+  submitPalette?: "pine" | "berry";
   onSubmit: (values: GroupFormValues) => Promise<void>;
+}
+
+// A titled white block of fields ("O grupo", "A revelação", "Senha do grupo")
+function Section({ legend, children }: { legend: string; children: ReactNode }) {
+  return (
+    <chakra.fieldset
+      m="0"
+      borderWidth="1px"
+      borderColor="border"
+      borderRadius="card"
+      bg="bg.card"
+      px="18px"
+      pt="18px"
+      pb="5"
+      display="flex"
+      flexDirection="column"
+      gap="4"
+    >
+      <chakra.legend
+        px="1.5"
+        fontWeight="800"
+        fontSize="14px"
+        color="berry.700"
+        textTransform="uppercase"
+        letterSpacing="1px"
+      >
+        {legend}
+      </chakra.legend>
+      {children}
+    </chakra.fieldset>
+  );
+}
+
+// The form shows "R$" itself, so drop it from values typed with it before
+function withoutCurrency(value?: string) {
+  return (value ?? "").replace(/^\s*r\$\s*/i, "");
 }
 
 // Shared by "criar grupo" and "editar grupo". onSubmit should throw an Error
@@ -26,7 +66,9 @@ export function GroupForm({
   initial,
   askOwnerName,
   passwordLabel,
+  passwordHint,
   submitLabel,
+  submitPalette = "pine",
   onSubmit,
 }: GroupFormProps) {
   const [values, setValues] = useState<GroupFormValues>({
@@ -35,13 +77,14 @@ export function GroupForm({
     date: "",
     time: "",
     where: "",
-    value: "",
     password: "",
     ...initial,
+    value: withoutCurrency(initial.value),
   });
   const [saving, setSaving] = useState(false);
 
   const field = (key: keyof GroupFormValues) => ({
+    id: `group-${key}`,
     value: values[key],
     onChange: (event: { target: { value: string } }) =>
       setValues((current) => ({ ...current, [key]: event.target.value })),
@@ -51,7 +94,7 @@ export function GroupForm({
     event.preventDefault();
     setSaving(true);
     try {
-      await onSubmit(values);
+      await onSubmit({ ...values, value: values.value.trim() });
     } catch (e) {
       alert((e as Error).message);
       setSaving(false);
@@ -59,44 +102,82 @@ export function GroupForm({
   };
 
   return (
-    <Flex width="100%" as="form" flexDir="column" onSubmit={handleSubmit}>
-      <Text mt="5" fontFamily="Roboto">
-        Nome do grupo
-      </Text>
-      <Input placeholder="Nome do grupo" maxLength={60} {...field("name")} />
-      {askOwnerName && (
-        <>
-          <Text mt="5" fontFamily="Roboto">
-            Como você se chama?
-          </Text>
+    <Flex as="form" w="100%" flexDir="column" gap="22px" onSubmit={handleSubmit}>
+      <Section legend="O grupo">
+        <Field label="Nome do grupo" htmlFor="group-name">
+          <Input placeholder="Ex.: Natal da Família Silva" maxLength={60} {...field("name")} />
+        </Field>
+        {askOwnerName && (
+          <Field label="Como você se chama?" htmlFor="group-ownerName" hint="É assim que a família vai te ver no grupo.">
+            <Input
+              placeholder="Ex.: Mãe, Vô Zé, Carla"
+              maxLength={40}
+              autoComplete="given-name"
+              {...field("ownerName")}
+            />
+          </Field>
+        )}
+      </Section>
+
+      <Section legend="A revelação">
+        <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap="3">
+          <Field label="Dia" htmlFor="group-date">
+            <Input placeholder="24/12" maxLength={20} {...field("date")} />
+          </Field>
+          <Field label="Horário" htmlFor="group-time">
+            <Input placeholder="20h" maxLength={20} {...field("time")} />
+          </Field>
+        </Grid>
+        <Field label="Onde?" htmlFor="group-where">
+          <Input placeholder="Ex.: Casa da Vó" maxLength={100} {...field("where")} />
+        </Field>
+        <Field label="Valor do presente" htmlFor="group-value">
+          <Flex
+            h="14"
+            align="center"
+            gap="2"
+            pl="4"
+            borderWidth="2px"
+            borderColor="border.input"
+            borderRadius="control"
+            bg="bg.input"
+            _focusWithin={{ borderColor: "pine.500" }}
+          >
+            <Text fontWeight="800" fontSize="17px" color="fg.muted" aria-hidden="true">
+              R$
+            </Text>
+            <Input
+              placeholder="100"
+              inputMode="numeric"
+              maxLength={20}
+              border="0"
+              h="100%"
+              pl="0"
+              bg="transparent"
+              _focusVisible={{ outline: "none" }}
+              aria-describedby="group-value-currency"
+              {...field("value")}
+            />
+            <chakra.span id="group-value-currency" srOnly>
+              em reais
+            </chakra.span>
+          </Flex>
+        </Field>
+      </Section>
+
+      <Section legend="Senha do grupo">
+        <Field label={passwordLabel} htmlFor="group-password" hint={passwordHint}>
           <Input
-            placeholder="Como seus amigos te conhecem?"
+            placeholder="Ex.: panetone"
             maxLength={40}
-            {...field("ownerName")}
+            autoCapitalize="none"
+            autoComplete="off"
+            {...field("password")}
           />
-        </>
-      )}
-      <Text mt="5" fontFamily="Roboto">
-        Quando vai ser a revelação?
-      </Text>
-      <Input placeholder="24/12/2026" maxLength={20} {...field("date")} />
-      <Text mt="5" fontFamily="Roboto">
-        Em qual horário?
-      </Text>
-      <Input placeholder="20hs" maxLength={20} {...field("time")} />
-      <Text mt="5" fontFamily="Roboto">
-        Onde vai ser a revelação?
-      </Text>
-      <Input placeholder="Onde?" maxLength={100} {...field("where")} />
-      <Text mt="5" fontFamily="Roboto">
-        Qual vai ser o valor médio dos presentes?
-      </Text>
-      <Input placeholder="Valor?" maxLength={20} {...field("value")} />
-      <Text mt="5" fontFamily="Roboto">
-        {passwordLabel}
-      </Text>
-      <Input placeholder="Senha fácil" maxLength={40} {...field("password")} />
-      <Button type="submit" bg="blue.600" mt="4" loading={saving}>
+        </Field>
+      </Section>
+
+      <Button type="submit" colorPalette={submitPalette} h="58px" fontSize="19px" loading={saving}>
         {submitLabel}
       </Button>
     </Flex>

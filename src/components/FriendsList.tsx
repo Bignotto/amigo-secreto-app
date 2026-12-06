@@ -1,23 +1,31 @@
-import { Text, Flex, Button, Icon } from "@chakra-ui/react";
-import { FiAward, FiXCircle } from "react-icons/fi";
+import { Button, Flex, Text } from "@chakra-ui/react";
 
 import { Member } from "../hooks/IGroup";
 import { callApi } from "../services/api";
+import { Avatar, SectionTitle } from "./ui";
 
 interface FriendsListProps {
   groupId: string;
-  groupName: string;
   members: Member[];
   ownerUid: string;
+  meUid?: string;
   canRemove: boolean;
   flagged?: Set<string>; // uids with a name similar to someone else's
 }
 
+function XIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
 export function FriendsList({
   groupId,
-  groupName,
   members,
   ownerUid,
+  meUid,
   canRemove,
   flagged,
 }: FriendsListProps) {
@@ -30,50 +38,74 @@ export function FriendsList({
     }
   };
 
+  const count = members.length === 1 ? "1 pessoa" : `${members.length} pessoas`;
+
   return (
-    <Flex flexDir="column" mt="3">
-      <Text>
-        {members.length} Participantes do grupo {groupName}
-      </Text>
-      {members.map((member) => (
-        <Flex
-          key={member.uid}
-          bg="gray.700"
-          mt="2"
-          p="1"
-          align="center"
-          pl="3"
-          justify="space-between"
-        >
-          <Flex align="center" gap="2" minW="0">
-            <Text truncate>{member.name}</Text>
-            {flagged?.has(member.uid) && (
-              <Text fontSize="xs" color="yellow.300" flexShrink={0}>
-                nome repetido?
-              </Text>
-            )}
-          </Flex>
-          {member.uid === ownerUid ? (
-            <Icon boxSize="4" mr="3">
-              <FiAward />
-            </Icon>
-          ) : (
-            canRemove && (
-              <Flex>
+    <Flex as="section" flexDir="column" gap="2.5">
+      <SectionTitle aside={count}>Quem já entrou</SectionTitle>
+      <Flex
+        as="ul"
+        listStyleType="none"
+        flexDir="column"
+        bg="bg.card"
+        borderWidth="1px"
+        borderColor="border"
+        borderRadius="18px"
+        overflow="hidden"
+      >
+        {members.map((member, index) => {
+          const isOwner = member.uid === ownerUid;
+          const isMe = member.uid === meUid;
+          const isFlagged = flagged?.has(member.uid);
+          const note = isFlagged
+            ? "Nome repetido?"
+            : isOwner
+              ? isMe ? "Você · organiza" : "Organiza"
+              : isMe ? "Você" : "";
+
+          return (
+            <Flex
+              as="li"
+              key={member.uid}
+              minH="60px"
+              align="center"
+              gap="3"
+              pl="3.5"
+              pr={canRemove && !isOwner ? "1.5" : "4"}
+              py="1.5"
+              borderTopWidth={index ? "1px" : "0"}
+              borderColor="sand.200"
+            >
+              <Avatar name={member.name} index={index} />
+              <Flex flex="1" minW="0" flexDir="column">
+                <Text fontWeight="700" fontSize="17px" truncate>
+                  {member.name}
+                </Text>
+                {note && (
+                  <Text fontSize="13px" fontWeight="800" color={isFlagged ? "gold.700" : "fg.muted"}>
+                    {note}
+                  </Text>
+                )}
+              </Flex>
+              {canRemove && !isOwner && (
                 <Button
-                  variant="plain"
+                  variant="ghost"
+                  w="12"
+                  h="12"
+                  minW="12"
+                  p="0"
+                  color="sand.500"
+                  _hover={{ bg: "berry.50", color: "berry.700" }}
                   aria-label={`Remover ${member.name}`}
                   onClick={() => handleRemoveFriend(member)}
                 >
-                  <Icon boxSize="5" color="red.300">
-                    <FiXCircle />
-                  </Icon>
+                  <XIcon />
                 </Button>
-              </Flex>
-            )
-          )}
-        </Flex>
-      ))}
+              )}
+            </Flex>
+          );
+        })}
+      </Flex>
     </Flex>
   );
 }

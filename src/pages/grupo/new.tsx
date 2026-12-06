@@ -1,10 +1,10 @@
 import { NextPage } from "next";
 import { useRouter } from "next/router";
-import { Text, Flex } from "@chakra-ui/react";
+import { Flex, Heading, Text } from "@chakra-ui/react";
 
 import { Header } from "../../components/Header";
-import { HelpBox } from "../../components/HelpBox";
 import { GroupForm, GroupFormValues } from "../../components/GroupForm";
+import { Page } from "../../components/ui";
 import { callApi } from "../../services/api";
 
 //PÁGINA CRIAÇÃO GRUPO
@@ -17,34 +17,30 @@ const NewGroup: NextPage = () => {
   };
 
   return (
-    <Flex align="center" justify="center" flexDir="column" mb="56">
-      <Header />
-      <Flex w={["95vw", "25vw"]} flexDir="column" mt="8">
-        <Text fontFamily="Roboto">Ótimo! Vamos criar o seu grupo.</Text>
-        <HelpBox id="new-group" title="Criando o grupo">
-          <Text>
-            Só o nome do grupo, o seu nome e a senha são obrigatórios. Data,
-            horário, local e valor aparecem para todos os participantes.
+    <Flex flexDir="column">
+      <Header backHref="/" />
+      <Page gap="22px" pt="2">
+        <Flex as="header" flexDir="column" gap="1.5">
+          <Heading as="h1" fontFamily="heading" fontWeight="700" fontSize="32px" lineHeight="1.1" color="pine.600">
+            Novo grupo
+          </Heading>
+          <Text color="fg.muted" fontSize="16px">
+            Só o nome do grupo, o seu nome e a senha são obrigatórios. Você
+            entra como organizador: é quem faz o sorteio.
           </Text>
-          <Text>
-            A senha serve só para seus amigos entrarem no grupo. Use algo
-            simples, porque você vai enviá-la junto com o código do convite.
-          </Text>
-          <Text>
-            Você entra no grupo como organizador: é quem faz o sorteio e pode
-            remover participantes antes dele.
-          </Text>
-        </HelpBox>
+        </Flex>
         {router.isReady && (
           <GroupForm
             initial={{ name: String(router.query.name ?? "") }}
             askOwnerName
-            passwordLabel="Crie uma senha para seus amigos entrarem no grupo"
-            submitLabel="Criar Grupo"
+            passwordLabel="Invente uma senha fácil"
+            passwordHint="Ela vai junto no convite, só para a família entrar. Pense numa palavra que até a vó consiga digitar."
+            submitLabel="Criar grupo"
+            submitPalette="berry"
             onSubmit={handleCreateGroup}
           />
         )}
-      </Flex>
+      </Page>
     </Flex>
   );
 };

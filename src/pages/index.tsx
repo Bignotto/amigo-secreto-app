@@ -1,12 +1,46 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, ReactNode, useState } from "react";
 import type { NextPage } from "next";
+import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { Flex, Button, Input, Text, Link } from "@chakra-ui/react";
+import { Flex, Button, Heading, Input, Text, Link } from "@chakra-ui/react";
 
 import HomeLogo from "../components/HomeLogo";
 import { MyGroups } from "../components/MyGroups";
 import { AccountBox } from "../components/AccountBox";
-import { HelpBox } from "../components/HelpBox";
+import { Card, Page } from "../components/ui";
+
+function EntryCard({
+  title,
+  subtitle,
+  onSubmit,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  onSubmit: (event: FormEvent) => void;
+  children: ReactNode;
+}) {
+  return (
+    <Card as="form" px="5" py="22px" gap="3.5" onSubmit={onSubmit}>
+      <Flex flexDir="column" gap="1">
+        <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="24px" lineHeight="1.2">
+          {title}
+        </Heading>
+        <Text fontSize="16px" color="fg.muted">
+          {subtitle}
+        </Text>
+      </Flex>
+      {children}
+    </Card>
+  );
+}
+
+const STEPS = [
+  "Crie o grupo e invente uma senha fácil.",
+  "Mande o convite pelo WhatsApp.",
+  "Com todos dentro, quem organizou faz o sorteio.",
+  "Cada um vê só quem tirou. Nem quem organizou sabe.",
+];
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -26,82 +60,103 @@ const Home: NextPage = () => {
   };
 
   return (
-    <Flex align="center" justify="center" mb="20">
-      <Flex
-        w={["95vw", "25vw"]}
-        align="center"
-        justify="center"
-        flexDir="column"
+    <Page gap="4" pb="0">
+      <Flex as="header" flexDir="column" align="center" textAlign="center" gap="2.5" pb="2">
+        <HomeLogo />
+        <Text fontSize="17px" color="fg.muted" maxW="310px">
+          O sorteio do Natal da família, sem cadastro e sem senha complicada.
+        </Text>
+      </Flex>
+
+      {/* Returning users mostly come back to see their groups */}
+      <MyGroups />
+
+      <EntryCard
+        title="Recebeu um convite?"
+        subtitle="Digite o código que chegou no WhatsApp."
+        onSubmit={handleInvite}
       >
-        <Flex width="100%" flexDir="column">
-          <HomeLogo />
-          <Text>Faça o sorteio do seu grupo de Amigo Secreto!</Text>
-          <br />
-          <Text>
-            Não precisa criar uma conta, confirmar e-mail nem decorar
-            senha!&nbsp;
-            <Link href="/instructions" color="blue.300">
-              Veja como funciona.
-            </Link>
+        <Flex flexDir="column" gap="2">
+          <Text as="label" fontWeight="700" fontSize="15px">
+            Código do convite
+            <Input
+              mt="2"
+              h="60px"
+              placeholder="Ex.: K7QF2"
+              autoCapitalize="characters"
+              autoComplete="off"
+              fontFamily="mono"
+              fontSize="26px"
+              fontWeight="700"
+              letterSpacing="6px"
+              textTransform="uppercase"
+              _placeholder={{ fontFamily: "body", fontSize: "18px", fontWeight: "400", letterSpacing: "0", textTransform: "none" }}
+              value={invite}
+              onChange={(event) => setInvite(event.target.value)}
+            />
           </Text>
         </Flex>
-        <Flex width="100%" flexDir="column">
-          <HelpBox id="home" title="Como funciona">
-            <Text>1. Crie um grupo e invente uma senha simples.</Text>
-            <Text>2. Envie o código do convite e a senha para seus amigos.</Text>
-            <Text>
-              3. Quando todos tiverem entrado, quem criou o grupo faz o sorteio.
-            </Text>
-            <Text>
-              4. Cada pessoa vê só quem ela tirou. Ninguém mais sabe, nem quem
-              organizou.
-            </Text>
-          </HelpBox>
-          <MyGroups />
-          <AccountBox />
-        </Flex>
-        <Flex
-          width="100%"
-          as="form"
-          flexDir="column"
-          onSubmit={handleCreateNewGroup}
-        >
-          <Text mt="10" fontFamily="Roboto">
-            Qual vai ser o nome do seu grupo?
-          </Text>
+        <Button type="submit">Entrar no grupo</Button>
+      </EntryCard>
+
+      <EntryCard
+        title="Vai organizar?"
+        subtitle="Crie o grupo e mande o convite para todo mundo."
+        onSubmit={handleCreateNewGroup}
+      >
+        <Text as="label" fontWeight="700" fontSize="15px">
+          Nome do grupo
           <Input
-            placeholder="Nome do grupo"
+            mt="2"
+            placeholder="Ex.: Natal da Família Silva"
+            maxLength={60}
             value={groupName}
             onChange={(event) => setGroupName(event.target.value)}
           />
-          <Button type="submit" bg="blue.600" mt="2">
-            Criar Grupo
-          </Button>
-        </Flex>
-        <Flex width="100%" as="form" flexDir="column" onSubmit={handleInvite}>
-          <Text mt="20" fontFamily="Roboto">
-            Para entrar com um convite insira o código que você recebeu abaixo:
-          </Text>
-          <Input
-            width="100%"
-            placeholder="Código do convite"
-            value={invite}
-            onChange={(event) => setInvite(event.target.value)}
-          />
-          <Button width="100%" type="submit" bg="blue.600" mt="2">
-            Entrar no grupo
-          </Button>
-        </Flex>
-        <Flex mt="16" gap="4" fontSize="sm">
-          <Link href="/instructions" color="gray.400">
-            Como funciona
-          </Link>
-          <Link href="/privacidade" color="gray.400">
-            Política de privacidade
-          </Link>
+        </Text>
+        <Button type="submit" colorPalette="berry">
+          Criar grupo
+        </Button>
+      </EntryCard>
+
+      <AccountBox />
+
+      <Flex as="section" bg="bg.subtle" borderRadius="card" p="5" flexDir="column" gap="3.5" mt="2">
+        <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="20px">
+          Como funciona
+        </Heading>
+        <Flex as="ol" listStyleType="none" flexDir="column" gap="3" fontSize="16px">
+          {STEPS.map((step, index) => (
+            <Flex as="li" key={step} gap="3" align="flex-start">
+              <Flex
+                w="7"
+                h="7"
+                flexShrink={0}
+                borderRadius="full"
+                align="center"
+                justify="center"
+                bg={index === STEPS.length - 1 ? "berry.600" : "pine.600"}
+                color="white"
+                fontWeight="800"
+                fontSize="15px"
+              >
+                {index + 1}
+              </Flex>
+              <Text pt="0.5">{step}</Text>
+            </Flex>
+          ))}
         </Flex>
       </Flex>
-    </Flex>
+
+      <Flex as="footer" justify="center" gap="6" pt="5" pb="8" fontSize="15px">
+        <Link asChild color="fg.muted" p="3">
+          <NextLink href="/instructions">Como funciona</NextLink>
+        </Link>
+        <Link asChild color="fg.muted" p="3">
+          <NextLink href="/privacidade">Privacidade</NextLink>
+        </Link>
+      </Flex>
+    </Page>
   );
 };
 

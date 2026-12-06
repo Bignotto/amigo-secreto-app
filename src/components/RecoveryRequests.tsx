@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { onValue, ref } from "firebase/database";
-import { Button, Flex, Text } from "@chakra-ui/react";
+import { Button, Flex, Grid, Heading, Text } from "@chakra-ui/react";
 
 import { database } from "../services/firebase";
 import { callApi } from "../services/api";
 import { RecoveryRequest } from "../hooks/IGroup";
+import { Avatar } from "./ui";
 
 interface RecoveryRequestsProps {
   groupId: string;
@@ -54,55 +55,94 @@ export function RecoveryRequests({ groupId, isDrawn }: RecoveryRequestsProps) {
 
   if (!requests.length) return null;
 
+  const count = requests.length;
+
   return (
-    <Flex mb="3" p="3" flexDir="column" gap="2" bg="yellow.900" borderRadius="6">
-      <Text fontWeight="bold">Pedidos para voltar ao grupo</Text>
-      <Text fontSize="sm" color="gray.200">
-        Alguém perdeu o acesso (trocou de navegador ou os dados foram apagados) e
-        pediu para voltar com o mesmo nome. Confirme com a pessoa antes de
-        aprovar.
-      </Text>
-      {requests.map((request) => (
+    <Flex
+      as="section"
+      bg="gold.100"
+      borderWidth="1px"
+      borderColor="gold.300"
+      borderRadius="22px"
+      px="18px"
+      py="5"
+      flexDir="column"
+      gap="3.5"
+    >
+      <Flex gap="3" align="flex-start">
         <Flex
-          key={request.requester}
+          minW="7"
+          h="7"
+          px="2"
+          borderRadius="full"
+          bg="berry.600"
+          color="white"
+          fontWeight="800"
+          fontSize="15px"
           align="center"
-          justify="space-between"
-          gap="2"
-          p="2"
-          bg="gray.800"
-          borderRadius="6"
+          justify="center"
+          flexShrink={0}
+          aria-hidden="true"
         >
-          <Flex flexDir="column" minW="0">
-            <Text truncate>{request.memberName}</Text>
-            <Text fontSize="xs" color="gray.400">
-              {new Date(request.requestedAt).toLocaleString("pt-BR", {
-                dateStyle: "short",
-                timeStyle: "short",
-              })}
-            </Text>
+          {count}
+        </Flex>
+        <Flex flexDir="column" gap="1">
+          <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="21px" lineHeight="1.2">
+            {count === 1 ? "Pedido para voltar ao grupo" : "Pedidos para voltar ao grupo"}
+          </Heading>
+          <Text fontSize="15px" lineHeight="1.45" color="gold.900">
+            Alguém trocou de celular ou perdeu o acesso e pediu para voltar com
+            o mesmo nome.{" "}
+            <Text as="strong">Confirme com a própria pessoa antes de aprovar.</Text>
+          </Text>
+        </Flex>
+      </Flex>
+
+      {requests.map((request, index) => (
+        <Flex key={request.requester} bg="bg.card" borderRadius="2xl" p="3.5" flexDir="column" gap="3">
+          <Flex align="center" gap="3" minW="0">
+            <Avatar name={request.memberName} index={index + 1} size="42px" />
+            <Flex flexDir="column" minW="0">
+              <Text fontWeight="800" fontSize="17px" truncate>
+                Quer voltar como {request.memberName}
+              </Text>
+              <Text fontSize="14px" color="fg.muted">
+                {new Date(request.requestedAt).toLocaleString("pt-BR", {
+                  dateStyle: "short",
+                  timeStyle: "short",
+                })}
+              </Text>
+            </Flex>
           </Flex>
-          <Flex gap="2" flexShrink={0}>
+          <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap="2.5">
             <Button
-              size="sm"
+              size="md"
               variant="outline"
-              borderColor="gray.600"
+              borderColor="border.input"
+              color="fg"
               disabled={!!busy}
               onClick={() => answer(request, false)}
             >
               Recusar
             </Button>
             <Button
-              size="sm"
-              bg="green.600"
+              size="md"
               loading={busy === request.requester}
               disabled={!!busy}
               onClick={() => answer(request, true)}
             >
               Aprovar
             </Button>
-          </Flex>
+          </Grid>
         </Flex>
       ))}
+
+      {isDrawn && (
+        <Text fontSize="14px" color="gold.900">
+          O sorteio já foi feito: quem você aprovar passa a ver o amigo secreto
+          que essa pessoa tirou.
+        </Text>
+      )}
     </Flex>
   );
 }

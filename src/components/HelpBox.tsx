@@ -58,30 +58,32 @@ export function HelpBox({ id, title, children }: HelpBoxProps) {
 
   return (
     <Flex
-      my="3"
-      p="3"
+      as="aside"
+      p="4"
       gap="3"
-      bg="blue.950"
-      borderWidth="1px"
-      borderColor="blue.800"
-      borderRadius="6"
-      fontSize="sm"
+      bg="bg.subtle"
+      borderRadius="card"
+      fontSize="15px"
+      lineHeight="1.45"
     >
-      <Icon boxSize="5" color="blue.300" flexShrink={0} mt="0.5">
+      <Icon boxSize="5" color="pine.600" flexShrink={0} mt="0.5">
         <FiInfo />
       </Icon>
-      <Flex flexDir="column" gap="1" flex="1">
-        <Text fontWeight="bold" color="blue.100">
+      <Flex flexDir="column" gap="1.5" flex="1" minW="0">
+        <Text fontWeight="800" fontSize="16px" color="fg">
           {title}
         </Text>
-        <Flex flexDir="column" gap="1" color="gray.200">
+        <Flex flexDir="column" gap="1.5" color="fg.subtle">
           {children}
         </Flex>
         <Button
           alignSelf="flex-end"
-          size="xs"
+          size="md"
+          h="11"
           variant="plain"
-          color="blue.300"
+          color="pine.600"
+          mr="-3"
+          mb="-2"
           onClick={() => dismiss(id)}
         >
           Entendi
