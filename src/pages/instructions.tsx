@@ -9,7 +9,7 @@ import { resetHelp } from "../components/HelpBox";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Flex as="section" flexDir="column" gap="2" mt="8">
-      <Heading as="h2" size="md" color="orange.300">
+      <Heading as="h2" size="md" color="berry.700">
         {title}
       </Heading>
       {children}
@@ -26,7 +26,8 @@ function Step({ n, children }: { n: number; children: ReactNode }) {
         align="center"
         justify="center"
         borderRadius="full"
-        bg="blue.600"
+        bg="pine.600"
+        color="white"
         fontSize="sm"
         fontWeight="bold"
       >
@@ -41,7 +42,7 @@ function Question({ q, children }: { q: string; children: ReactNode }) {
   return (
     <Flex flexDir="column" gap="1" mt="2">
       <Text fontWeight="bold">{q}</Text>
-      <Text color="gray.200">{children}</Text>
+      <Text color="fg.muted">{children}</Text>
     </Flex>
   );
 }
@@ -134,7 +135,7 @@ const Instructions: NextPage = () => {
             <strong>Nome, data e local do grupo:</strong> quem tiver o código do
             convite.
           </Text>
-          <Link asChild color="blue.300">
+          <Link asChild color="pine.600">
             <NextLink href="/privacidade">
               Leia a política de privacidade completa
             </NextLink>
@@ -177,8 +178,8 @@ const Instructions: NextPage = () => {
         <Flex mt="10" gap="3" flexDir="column">
           <Button
             variant="outline"
-            borderColor="blue.600"
-            color="blue.300"
+            borderColor="pine.600"
+            color="pine.600"
             onClick={() => {
               resetHelp();
               setHelpReset(true);
@@ -186,7 +187,7 @@ const Instructions: NextPage = () => {
           >
             {helpReset ? "Pronto! As dicas vão aparecer de novo." : "Mostrar as dicas de novo"}
           </Button>
-          <Link asChild color="blue.300" alignSelf="center">
+          <Link asChild color="pine.600" alignSelf="center">
             <NextLink href="/">Voltar para o início</NextLink>
           </Link>
         </Flex>

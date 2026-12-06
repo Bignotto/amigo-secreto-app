@@ -60,13 +60,13 @@ export function GroupForm({
 
   return (
     <Flex width="100%" as="form" flexDir="column" onSubmit={handleSubmit}>
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         Nome do grupo
       </Text>
       <Input placeholder="Nome do grupo" maxLength={60} {...field("name")} />
       {askOwnerName && (
         <>
-          <Text mt="5" fontFamily="Roboto">
+          <Text mt="5">
             Como você se chama?
           </Text>
           <Input
@@ -76,27 +76,27 @@ export function GroupForm({
           />
         </>
       )}
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         Quando vai ser a revelação?
       </Text>
       <Input placeholder="24/12/2026" maxLength={20} {...field("date")} />
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         Em qual horário?
       </Text>
       <Input placeholder="20hs" maxLength={20} {...field("time")} />
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         Onde vai ser a revelação?
       </Text>
       <Input placeholder="Onde?" maxLength={100} {...field("where")} />
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         Qual vai ser o valor médio dos presentes?
       </Text>
       <Input placeholder="Valor?" maxLength={20} {...field("value")} />
-      <Text mt="5" fontFamily="Roboto">
+      <Text mt="5">
         {passwordLabel}
       </Text>
       <Input placeholder="Senha fácil" maxLength={40} {...field("password")} />
-      <Button type="submit" bg="blue.600" mt="4" loading={saving}>
+      <Button type="submit" colorPalette="pine" mt="4" loading={saving}>
         {submitLabel}
       </Button>
     </Flex>

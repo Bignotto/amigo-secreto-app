@@ -15,10 +15,10 @@ export function FriendInfo({ member }: FriendProps) {
       mt="3"
       mb="3"
       p="5"
-      borderRadius="8"
-      bg="orange.300"
+      borderRadius="card"
+      bg="pine.600"
       flexDir="column"
-      color="black"
+      color="white"
     >
       <Center flexDir="column">
         <Text fontSize="18px">Seu Amigo Secreto é</Text>
@@ -30,7 +30,7 @@ export function FriendInfo({ member }: FriendProps) {
         <Center flexDir="column">
           <Text fontWeight="bold">Eu calço:</Text>
           <Text
-            fontFamily="Roboto Mono"
+            fontFamily="mono"
             fontWeight="bold"
             fontSize="4xl"
             mt="-3"

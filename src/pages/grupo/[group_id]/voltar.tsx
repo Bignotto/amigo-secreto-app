@@ -35,7 +35,7 @@ const Voltar: NextPage = () => {
         {error ? (
           <>
             <Text>{error}</Text>
-            <Link asChild color="blue.300">
+            <Link asChild color="pine.600">
               <NextLink href={`/grupo/invite/${id}`}>Ir para o convite do grupo</NextLink>
             </Link>
           </>

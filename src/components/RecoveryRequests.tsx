@@ -55,9 +55,9 @@ export function RecoveryRequests({ groupId, isDrawn }: RecoveryRequestsProps) {
   if (!requests.length) return null;
 
   return (
-    <Flex mb="3" p="3" flexDir="column" gap="2" bg="yellow.900" borderRadius="6">
+    <Flex mb="3" p="3" flexDir="column" gap="2" bg="gold.100" borderWidth="1px" borderColor="gold.300" color="gold.900" borderRadius="control">
       <Text fontWeight="bold">Pedidos para voltar ao grupo</Text>
-      <Text fontSize="sm" color="gray.200">
+      <Text fontSize="sm" color="fg.muted">
         Alguém perdeu o acesso (trocou de navegador ou os dados foram apagados) e
         pediu para voltar com o mesmo nome. Confirme com a pessoa antes de
         aprovar.
@@ -69,12 +69,12 @@ export function RecoveryRequests({ groupId, isDrawn }: RecoveryRequestsProps) {
           justify="space-between"
           gap="2"
           p="2"
-          bg="gray.800"
-          borderRadius="6"
+          bg="bg.card" borderWidth="1px" borderColor="border"
+          borderRadius="control"
         >
           <Flex flexDir="column" minW="0">
             <Text truncate>{request.memberName}</Text>
-            <Text fontSize="xs" color="gray.400">
+            <Text fontSize="xs" color="fg.muted">
               {new Date(request.requestedAt).toLocaleString("pt-BR", {
                 dateStyle: "short",
                 timeStyle: "short",
@@ -85,7 +85,7 @@ export function RecoveryRequests({ groupId, isDrawn }: RecoveryRequestsProps) {
             <Button
               size="sm"
               variant="outline"
-              borderColor="gray.600"
+              borderColor="border.input"
               disabled={!!busy}
               onClick={() => answer(request, false)}
             >
@@ -93,7 +93,7 @@ export function RecoveryRequests({ groupId, isDrawn }: RecoveryRequestsProps) {
             </Button>
             <Button
               size="sm"
-              bg="green.600"
+              colorPalette="pine"
               loading={busy === request.requester}
               disabled={!!busy}
               onClick={() => answer(request, true)}

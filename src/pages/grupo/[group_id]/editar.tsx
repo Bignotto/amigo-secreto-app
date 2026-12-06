@@ -45,7 +45,7 @@ const EditGroup: NextPage = () => {
     <Flex align="center" justify="center" flexDir="column" mb="56">
       <Header />
       <Flex w={["95vw", "25vw"]} flexDir="column" mt="8">
-        <Text fontFamily="Roboto">Editar o grupo</Text>
+        <Text>Editar o grupo</Text>
         {!group || !isOwner || password === undefined ? (
           <Text mt="4">Carregando...</Text>
         ) : (
@@ -71,19 +71,19 @@ const EditGroup: NextPage = () => {
               flexDir="column"
               gap="2"
               borderWidth="1px"
-              borderColor="red.800"
-              borderRadius="6"
+              borderColor="berry.200"
+              bg="berry.50"
+              borderRadius="card"
             >
-              <Text fontWeight="bold" color="red.300">
+              <Text fontWeight="bold" color="berry.700">
                 Excluir grupo
               </Text>
-              <Text fontSize="sm" color="gray.300">
+              <Text fontSize="sm" color="fg.muted">
                 Apaga o grupo, os participantes e o sorteio para todos. Não dá
                 para desfazer.
               </Text>
               <Button
-                bg="red.700"
-                color="white"
+                colorPalette="berry"
                 loading={deleting}
                 onClick={handleDelete}
               >

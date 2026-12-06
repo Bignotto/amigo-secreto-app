@@ -11,7 +11,7 @@ export function MyGroups() {
 
   return (
     <Flex flexDir="column" mt="8">
-      <Text fontFamily="Roboto" fontWeight="bold">
+      <Text fontWeight="bold">
         Meus grupos
       </Text>
       {groups.map((group) => (
@@ -20,10 +20,14 @@ export function MyGroups() {
           key={group.id}
           mt="2"
           p="3"
-          bg="gray.700"
-          borderRadius="6"
-          color="gray.50"
-          _hover={{ bg: "gray.600", textDecoration: "none" }}
+          minH="16"
+          bg="bg.card"
+          borderWidth="1px"
+          borderColor="border"
+          borderRadius="2xl"
+          color="fg"
+          fontWeight="bold"
+          _hover={{ bg: "sand.50", textDecoration: "none" }}
         >
           <NextLink href={`/grupo/${group.id}`}>
             <Flex w="100%" align="center" justify="space-between">
@@ -36,7 +40,7 @@ export function MyGroups() {
                 <Text truncate>{group.name}</Text>
               </Flex>
               <Flex align="center" gap="2" flexShrink={0}>
-                <Text fontFamily="Roboto Mono" fontSize="sm" color="gray.300">
+                <Text fontFamily="mono" fontSize="sm" color="fg.muted">
                   {group.id}
                 </Text>
                 <Icon boxSize="4">

@@ -19,14 +19,14 @@ export function AccountBox() {
   if (!isAnonymous) {
     return (
       <Flex mt="4" align="center" justify="space-between" gap="2" fontSize="sm">
-        <Text color="gray.300" truncate>
+        <Text color="fg.muted" truncate>
           Grupos salvos na conta {email}
         </Text>
         <Button
           variant="outline"
           size="xs"
-          borderColor="gray.600"
-          color="gray.200"
+          borderColor="border.input"
+          color="fg.muted"
           flexShrink={0}
           onClick={signOut}
         >
@@ -37,18 +37,18 @@ export function AccountBox() {
   }
 
   return (
-    <Flex mt="4" p="3" flexDir="column" bg="gray.800" borderRadius="6" gap="2">
-      <Text fontSize="sm" color="gray.300">
+    <Flex mt="4" p="3" flexDir="column" bg="bg.card" borderWidth="1px" borderColor="border" borderRadius="control" gap="2">
+      <Text fontSize="sm" color="fg.muted">
         Seus grupos ficam salvos neste navegador. Entre com o Google para não
         perdê-los e acessá-los em outros aparelhos.
       </Text>
-      <Button bg="gray.50" color="gray.900" loading={busy} onClick={handleGoogle}>
+      <Button variant="outline" borderColor="border.input" bg="bg.card" color="fg" loading={busy} onClick={handleGoogle}>
         <Icon boxSize="5">
           <FcGoogle />
         </Icon>
         Entrar com Google
       </Button>
-      <Link href="/privacidade" fontSize="xs" color="gray.400" alignSelf="center">
+      <Link href="/privacidade" fontSize="xs" color="fg.muted" alignSelf="center">
         Como usamos seus dados
       </Link>
     </Flex>

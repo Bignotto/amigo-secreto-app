@@ -62,20 +62,20 @@ export function InAppBrowserBanner() {
   };
 
   return (
-    <Flex w="100%" justify="center" bg="yellow.900">
+    <Flex w="100%" justify="center" bg="gold.100" borderWidth="1px" borderColor="gold.300" color="gold.900">
       <Flex w={["95vw", "25vw"]} py="3" flexDir="column" gap="2">
         <Text fontWeight="bold">Abra no {browser} para não perder seus grupos</Text>
-        <Text fontSize="sm" color="gray.200">
+        <Text fontSize="sm" color="fg.muted">
           Você está {where}. O que você fizer aqui fica salvo só dentro dele e
           pode sumir quando você voltar ao site por outro caminho.
         </Text>
         {platform === "ios" ? (
-          <Text fontSize="sm" color="gray.200">
+          <Text fontSize="sm" color="fg.muted">
             Toque no menu (⋯ ou o ícone de compartilhar) e escolha &quot;Abrir
             no Safari&quot;, ou copie o link e cole no Safari.
           </Text>
         ) : platform === "android" ? (
-          <Text fontSize="sm" color="gray.200">
+          <Text fontSize="sm" color="fg.muted">
             Toque em &quot;Abrir no Chrome&quot;. Se não funcionar, use o menu
             (⋮) e escolha &quot;Abrir no navegador&quot;.
           </Text>
@@ -84,7 +84,7 @@ export function InAppBrowserBanner() {
           {platform === "android" && (
             <Button
               size="sm"
-              bg="blue.600"
+              colorPalette="pine"
               onClick={() => {
                 window.location.href = openInChromeUrl(window.location.href);
               }}
@@ -92,10 +92,10 @@ export function InAppBrowserBanner() {
               Abrir no Chrome
             </Button>
           )}
-          <Button size="sm" variant="outline" borderColor="gray.500" onClick={handleCopy}>
+          <Button size="sm" variant="outline" borderColor="border.input" onClick={handleCopy}>
             {copied ? "Link copiado!" : "Copiar link"}
           </Button>
-          <Button size="sm" variant="plain" color="gray.300" onClick={handleDismiss}>
+          <Button size="sm" variant="plain" color="fg.muted" onClick={handleDismiss}>
             Continuar aqui
           </Button>
         </Flex>

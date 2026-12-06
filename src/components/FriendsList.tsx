@@ -38,7 +38,7 @@ export function FriendsList({
       {members.map((member) => (
         <Flex
           key={member.uid}
-          bg="gray.700"
+          bg="bg.card" borderWidth="1px" borderColor="border"
           mt="2"
           p="1"
           align="center"
@@ -48,7 +48,7 @@ export function FriendsList({
           <Flex align="center" gap="2" minW="0">
             <Text truncate>{member.name}</Text>
             {flagged?.has(member.uid) && (
-              <Text fontSize="xs" color="yellow.300" flexShrink={0}>
+              <Text fontSize="xs" color="gold.700" flexShrink={0}>
                 nome repetido?
               </Text>
             )}
@@ -65,7 +65,7 @@ export function FriendsList({
                   aria-label={`Remover ${member.name}`}
                   onClick={() => handleRemoveFriend(member)}
                 >
-                  <Icon boxSize="5" color="red.300">
+                  <Icon boxSize="5" color="berry.700">
                     <FiXCircle />
                   </Icon>
                 </Button>

@@ -75,7 +75,7 @@ const Group: NextPage = () => {
         <Header />
         <Flex w={["95vw", "25vw"]} flexDir="column" gap="3">
           <Text>Grupo {id} não encontrado.</Text>
-          <Link asChild color="blue.300">
+          <Link asChild color="pine.600">
             <NextLink href="/">Voltar para o início</NextLink>
           </Link>
         </Flex>
@@ -152,7 +152,7 @@ const Group: NextPage = () => {
             {isDrawn && (
               <Flex flexDir="column" mb="3">
                 <Text>O sorteio foi realizado!</Text>
-                <Button bg="red.600" onClick={() => setShowFriend(!showFriend)}>
+                <Button colorPalette="berry" onClick={() => setShowFriend(!showFriend)}>
                   Ver meu Amigo Secreto!
                 </Button>
                 {showFriend && drawnMember && (
@@ -172,17 +172,17 @@ const Group: NextPage = () => {
             )}
 
             <Button
-              bg="orange.300"
-              color="gray.800"
+              colorPalette="pine"
+              variant="subtle"
               onClick={() => router.push(`/grupo/${id}/perfil`)}
             >
               {me.name}, conte mais sobre você!
             </Button>
 
             {duplicates.length > 0 && (
-              <Flex mt="3" p="3" flexDir="column" gap="1" bg="yellow.900" borderRadius="6">
+              <Flex mt="3" p="3" flexDir="column" gap="1" bg="gold.100" borderWidth="1px" borderColor="gold.300" color="gold.900" borderRadius="control">
                 <Text fontWeight="bold">Alguém entrou duas vezes?</Text>
-                <Text fontSize="sm" color="gray.200">
+                <Text fontSize="sm" color="fg.muted">
                   {duplicateList}: nomes parecidos. Pode ser a mesma pessoa que
                   entrou de novo por outro navegador. Confirme com ela e remova
                   o nome que sobrou (no X da lista) antes de sortear. Senão,
@@ -194,7 +194,7 @@ const Group: NextPage = () => {
             {isOwner && !isDrawn && (
               <Button
                 width="100%"
-                bg="red.600"
+                colorPalette="berry"
                 mt="3"
                 loading={drawing}
                 onClick={handleDrawGroup}
@@ -208,7 +208,7 @@ const Group: NextPage = () => {
                 width="100%"
                 mt="3"
                 variant="outline"
-                borderColor="gray.600"
+                borderColor="border.input"
                 onClick={() => router.push(`/grupo/${id}/editar`)}
               >
                 Editar grupo
@@ -228,7 +228,7 @@ const Group: NextPage = () => {
               <Button
                 mt="8"
                 variant="plain"
-                color="red.300"
+                color="berry.700"
                 loading={leaving}
                 onClick={handleLeaveGroup}
               >

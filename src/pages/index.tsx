@@ -40,7 +40,7 @@ const Home: NextPage = () => {
           <Text>
             Não precisa criar uma conta, confirmar e-mail nem decorar
             senha!&nbsp;
-            <Link href="/instructions" color="blue.300">
+            <Link href="/instructions" color="pine.600">
               Veja como funciona.
             </Link>
           </Text>
@@ -66,7 +66,7 @@ const Home: NextPage = () => {
           flexDir="column"
           onSubmit={handleCreateNewGroup}
         >
-          <Text mt="10" fontFamily="Roboto">
+          <Text mt="10">
             Qual vai ser o nome do seu grupo?
           </Text>
           <Input
@@ -74,12 +74,12 @@ const Home: NextPage = () => {
             value={groupName}
             onChange={(event) => setGroupName(event.target.value)}
           />
-          <Button type="submit" bg="blue.600" mt="2">
+          <Button type="submit" colorPalette="pine" mt="2">
             Criar Grupo
           </Button>
         </Flex>
         <Flex width="100%" as="form" flexDir="column" onSubmit={handleInvite}>
-          <Text mt="20" fontFamily="Roboto">
+          <Text mt="20">
             Para entrar com um convite insira o código que você recebeu abaixo:
           </Text>
           <Input
@@ -88,15 +88,15 @@ const Home: NextPage = () => {
             value={invite}
             onChange={(event) => setInvite(event.target.value)}
           />
-          <Button width="100%" type="submit" bg="blue.600" mt="2">
+          <Button width="100%" type="submit" colorPalette="pine" mt="2">
             Entrar no grupo
           </Button>
         </Flex>
         <Flex mt="16" gap="4" fontSize="sm">
-          <Link href="/instructions" color="gray.400">
+          <Link href="/instructions" color="fg.muted">
             Como funciona
           </Link>
-          <Link href="/privacidade" color="gray.400">
+          <Link href="/privacidade" color="fg.muted">
             Política de privacidade
           </Link>
         </Flex>

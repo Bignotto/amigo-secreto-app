@@ -80,7 +80,7 @@ const Invite: NextPage = () => {
                     código do convite.
                   </Text>
                 </HelpBox>
-                <Text mt="5" fontFamily="Roboto">
+                <Text mt="5">
                   Como você se chama?
                 </Text>
                 <Input
@@ -88,7 +88,7 @@ const Invite: NextPage = () => {
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                 />
-                <Text mt="5" fontFamily="Roboto">
+                <Text mt="5">
                   Qual é a senha do grupo?
                 </Text>
                 <Input
@@ -97,7 +97,7 @@ const Invite: NextPage = () => {
                   onChange={(event) => setPassword(event.target.value)}
                 />
 
-                <Button type="submit" bg="orange.600" mt="3" loading={joining}>
+                <Button type="submit" colorPalette="berry" mt="3" loading={joining}>
                   Entrar no grupo
                 </Button>
               </Flex>

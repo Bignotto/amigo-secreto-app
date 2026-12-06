@@ -56,22 +56,22 @@ export function AccessLink({ groupId, groupName }: AccessLinkProps) {
   };
 
   return (
-    <Flex mt="3" mb="3" p="3" flexDir="column" gap="2" bg="gray.800" borderRadius="6">
+    <Flex mt="3" mb="3" p="3" flexDir="column" gap="2" bg="bg.card" borderWidth="1px" borderColor="border" borderRadius="control">
       <Text fontWeight="bold">Guarde seu link de acesso</Text>
-      <Text fontSize="sm" color="gray.300">
+      <Text fontSize="sm" color="fg.muted">
         Seu lugar no grupo fica salvo só neste navegador. Mande o link para você
         mesmo (no WhatsApp, por exemplo): se o grupo sumir do app, é só abrir o
         link para voltar. Não envie para ninguém: quem abrir entra no grupo como
         você.
       </Text>
       <Flex gap="2">
-        <Button flex="1" bg="blue.600" disabled={busy} onClick={handleSend}>
+        <Button flex="1" colorPalette="pine" disabled={busy} onClick={handleSend}>
           <Icon boxSize="4">
             <FiSend />
           </Icon>
           Enviar para mim
         </Button>
-        <Button variant="outline" borderColor="gray.600" disabled={busy} onClick={handleCopy}>
+        <Button variant="outline" borderColor="border.input" disabled={busy} onClick={handleCopy}>
           <Icon boxSize="4">
             <FiCopy />
           </Icon>

@@ -49,7 +49,7 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
           preencher dicas diferentes em cada um.
         </Text>
       </HelpBox>
-      <Text mt="15" fontFamily="Roboto">
+      <Text mt="15">
         Que número você calça?
       </Text>
       <Input
@@ -58,7 +58,7 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
         value={shoeSize}
         onChange={(event) => setShoeSize(event.target.value)}
       />
-      <Text mt="15" fontFamily="Roboto">
+      <Text mt="15">
         Que tamanho você usa?
       </Text>
       <Input
@@ -72,7 +72,7 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
         saber o que seria um bom presente pra você. Pode ser uma cor ou um livro
         que você queira ganhar, um hobby ou do que gosta de fazer.
       </Text>
-      <Text mt="15" fontFamily="Roboto">
+      <Text mt="15">
         Coisas que você gosta
       </Text>
       <Input
@@ -81,7 +81,7 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
         value={like}
         onChange={(event) => setLike(event.target.value)}
       />
-      <Text mt="15" fontFamily="Roboto">
+      <Text mt="15">
         Coisas que você não gosta
       </Text>
       <Input
@@ -90,7 +90,7 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
         value={dontLike}
         onChange={(event) => setDontLike(event.target.value)}
       />
-      <Button type="submit" bg="blue.600" mt="2" loading={saving}>
+      <Button type="submit" colorPalette="pine" mt="2" loading={saving}>
         Salvar informações
       </Button>
     </Flex>

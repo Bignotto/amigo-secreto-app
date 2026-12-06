@@ -46,12 +46,12 @@ export function Invite(props: InviteProps) {
   };
 
   return (
-    <Flex mt="3" mb="3" borderRadius="8" bg="white" justify="center">
+    <Flex mt="3" mb="3" borderRadius="card" bg="bg.card" borderWidth="2px" borderStyle="dashed" borderColor="gold.500" justify="center">
       <Flex justify="center" flexDir="column" w="100%" px="4">
         <Flex mt="3" justify="center">
           <Text
-            fontFamily="Roboto"
-            color="black"
+           
+            color="fg"
             fontWeight="bold"
             fontSize="20px"
           >
@@ -60,9 +60,9 @@ export function Invite(props: InviteProps) {
         </Flex>
         <Flex justify="center">
           <Text
-            fontFamily="Roboto Mono"
+            fontFamily="mono"
             fontSize="52px"
-            color="black"
+            color="fg"
             fontWeight="bold"
           >
             {code}
@@ -70,9 +70,9 @@ export function Invite(props: InviteProps) {
         </Flex>
         <Flex justify="center" mt="-4" mb="3">
           <Text
-            fontFamily="Roboto Mono"
+            fontFamily="mono"
             fontWeight="bold"
-            color="gray.900"
+            color="fg"
             fontSize="smaller"
           >
             Senha: {pass}
@@ -81,9 +81,7 @@ export function Invite(props: InviteProps) {
         <Flex gap="2" mb="4">
           <Button
             flex="1"
-            bg="green.600"
-            color="white"
-            _hover={{ bg: "green.700" }}
+            colorPalette="pine"
             onClick={handleShare}
           >
             <Icon boxSize="4">
@@ -93,9 +91,9 @@ export function Invite(props: InviteProps) {
           </Button>
           <Button
             variant="outline"
-            borderColor="gray.300"
-            color="gray.800"
-            _hover={{ bg: "gray.100" }}
+            borderColor="border.input"
+            color="fg"
+            _hover={{ bg: "sand.200" }}
             onClick={handleCopy}
           >
             <Icon boxSize="4">

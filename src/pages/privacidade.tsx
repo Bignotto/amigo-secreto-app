@@ -14,7 +14,7 @@ import {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Flex as="section" flexDir="column" gap="2" mt="8">
-      <Heading as="h2" size="md" color="orange.300">
+      <Heading as="h2" size="md" color="berry.700">
         {title}
       </Heading>
       {children}
@@ -32,7 +32,7 @@ function Item({ title, children }: { title: string; children: ReactNode }) {
 
 const Privacy: NextPage = () => {
   const email = (
-    <Link href={`mailto:${CONTACT_EMAIL}`} color="blue.300">
+    <Link href={`mailto:${CONTACT_EMAIL}`} color="pine.600">
       {CONTACT_EMAIL}
     </Link>
   );
@@ -44,7 +44,7 @@ const Privacy: NextPage = () => {
         <Heading as="h1" size="xl" mt="4">
           Política de privacidade
         </Heading>
-        <Text mt="1" fontSize="sm" color="gray.400">
+        <Text mt="1" fontSize="sm" color="fg.muted">
           Atualizada em {PRIVACY_UPDATED_AT}
         </Text>
         <Text mt="4">
@@ -121,11 +121,11 @@ const Privacy: NextPage = () => {
             hospedado pela Vercel. Os servidores dessas empresas podem ficar
             fora do Brasil, inclusive nos Estados Unidos. Veja as políticas de
             privacidade do{" "}
-            <Link href="https://firebase.google.com/support/privacy" color="blue.300">
+            <Link href="https://firebase.google.com/support/privacy" color="pine.600">
               Firebase
             </Link>{" "}
             e da{" "}
-            <Link href="https://vercel.com/legal/privacy-policy" color="blue.300">
+            <Link href="https://vercel.com/legal/privacy-policy" color="pine.600">
               Vercel
             </Link>
             .
@@ -157,7 +157,7 @@ const Privacy: NextPage = () => {
           </Text>
         </Section>
 
-        <Link asChild color="blue.300" alignSelf="center" mt="10">
+        <Link asChild color="pine.600" alignSelf="center" mt="10">
           <NextLink href="/">Voltar para o início</NextLink>
         </Link>
       </Flex>

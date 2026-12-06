@@ -20,7 +20,7 @@ const NewGroup: NextPage = () => {
     <Flex align="center" justify="center" flexDir="column" mb="56">
       <Header />
       <Flex w={["95vw", "25vw"]} flexDir="column" mt="8">
-        <Text fontFamily="Roboto">Ótimo! Vamos criar o seu grupo.</Text>
+        <Text>Ótimo! Vamos criar o seu grupo.</Text>
         <HelpBox id="new-group" title="Criando o grupo">
           <Text>
             Só o nome do grupo, o seu nome e a senha são obrigatórios. Data,

@@ -14,10 +14,10 @@ export function Group({ name, value, date, time, place }: GroupProps) {
     <Flex
       mb="3"
       p="10"
-      borderRadius="8"
-      bg="blue.400"
+      borderRadius="card"
+      bg="pine.600"
       flexDir="column"
-      color="black"
+      color="white"
     >
       <Flex flexDir="row" align="center">
         <Icon boxSize="6">
