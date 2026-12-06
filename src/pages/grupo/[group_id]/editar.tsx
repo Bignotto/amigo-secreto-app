@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NextPage } from "next";
 import { useRouter } from "next/router";
-import { Button, Flex, Text } from "@chakra-ui/react";
+import { Button, Flex, Heading, Text } from "@chakra-ui/react";
 
 import { Header } from "../../../components/Header";
 import { GroupForm, GroupFormValues } from "../../../components/GroupForm";
+import { Page } from "../../../components/ui";
 import { useGroup } from "../../../hooks/useGroup";
 import { callApi } from "../../../services/api";
 
@@ -42,12 +43,21 @@ const EditGroup: NextPage = () => {
   };
 
   return (
-    <Flex align="center" justify="center" flexDir="column" mb="56">
-      <Header />
-      <Flex w={["95vw", "25vw"]} flexDir="column" mt="8">
-        <Text>Editar o grupo</Text>
+    <Flex flexDir="column">
+      <Header backHref={`/grupo/${id ?? ""}`} backLabel="Grupo" />
+      <Page gap="22px" pt="2">
+        <Flex as="header" flexDir="column" gap="1.5">
+          <Heading as="h1" fontFamily="heading" fontWeight="700" fontSize="32px" lineHeight="1.1" color="pine.600">
+            Editar grupo
+          </Heading>
+          <Text color="fg.muted" fontSize="16px">
+            As mudanças aparecem na hora para todos do grupo.
+          </Text>
+        </Flex>
         {!group || !isOwner || password === undefined ? (
-          <Text mt="4">Carregando...</Text>
+          <Text color="fg.muted" textAlign="center" py="16">
+            Carregando...
+          </Text>
         ) : (
           <>
             <GroupForm
@@ -61,29 +71,36 @@ const EditGroup: NextPage = () => {
               }}
               askOwnerName={false}
               passwordLabel="Senha para entrar no grupo"
+              passwordHint="Quem já está no grupo continua dentro. A senha nova vale para quem ainda vai entrar."
               submitLabel="Salvar alterações"
               onSubmit={handleSave}
             />
 
             <Flex
-              mt="12"
-              p="4"
+              as="section"
+              mt="3"
+              p="18px"
               flexDir="column"
-              gap="2"
-              borderWidth="1px"
+              gap="2.5"
+              borderWidth="2px"
               borderColor="berry.200"
               bg="berry.50"
               borderRadius="card"
             >
-              <Text fontWeight="bold" color="berry.700">
+              <Heading as="h2" fontFamily="body" fontWeight="800" fontSize="17px" color="berry.700">
                 Excluir grupo
-              </Text>
-              <Text fontSize="sm" color="fg.muted">
+              </Heading>
+              <Text fontSize="15px" color="fg.subtle">
                 Apaga o grupo, os participantes e o sorteio para todos. Não dá
                 para desfazer.
               </Text>
               <Button
-                colorPalette="berry"
+                variant="outline"
+                borderColor="berry.600"
+                color="berry.700"
+                bg="bg.card"
+                h="52px"
+                _hover={{ bg: "berry.100" }}
                 loading={deleting}
                 onClick={handleDelete}
               >
@@ -92,7 +109,7 @@ const EditGroup: NextPage = () => {
             </Flex>
           </>
         )}
-      </Flex>
+      </Page>
     </Flex>
   );
 };

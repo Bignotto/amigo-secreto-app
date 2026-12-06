@@ -1,14 +1,16 @@
 import { FormEvent, useState } from "react";
 import { NextPage } from "next";
 import { useRouter } from "next/router";
-import { Text, Flex, Input, Button } from "@chakra-ui/react";
+import { Text, Flex, Input, Button, Grid, Heading, Textarea } from "@chakra-ui/react";
 import { ref, set } from "firebase/database";
 
 import { Header } from "../../../components/Header";
-import { HelpBox } from "../../../components/HelpBox";
+import { Card, Field, Page } from "../../../components/ui";
 import { database } from "../../../services/firebase";
 import { useGroup } from "../../../hooks/useGroup";
 import { Member } from "../../../hooks/IGroup";
+
+const SIZES = ["PP", "P", "M", "G", "GG", "XG"];
 
 function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
   const router = useRouter();
@@ -36,62 +38,93 @@ function ProfileForm({ groupId, me }: { groupId: string; me: Member }) {
     }
   };
 
+  // Common sizes as buttons; a size typed before (e.g. "G/GG") stays as an
+  // extra option so it isn't lost
+  const sizeOptions = SIZES.includes(size) || !size ? SIZES : [...SIZES, size];
+
   return (
-    <Flex width="100%" as="form" flexDir="column" onSubmit={handleSaveUserInfo}>
-      <Text>{me.name}, conte mais sobre você.</Text>
-      <HelpBox id="profile" title="Para que serve">
-        <Text>
-          Estas dicas ajudam quem te tirar a escolher o presente. Todos os
-          participantes deste grupo podem vê-las.
+    <Flex as="form" w="100%" flexDir="column" gap="5" onSubmit={handleSaveUserInfo}>
+      <Flex as="header" flexDir="column" gap="1.5">
+        <Heading as="h1" fontFamily="heading" fontWeight="700" fontSize="32px" lineHeight="1.1" color="pine.600">
+          Conte sobre você, {me.name}
+        </Heading>
+        <Text color="fg.muted" fontSize="16px">
+          Estas dicas ajudam quem te tirar a acertar o presente. Todos do grupo
+          podem vê-las, e tudo é opcional.
         </Text>
-        <Text>
-          Elas valem só para este grupo. Se você participa de outros, pode
-          preencher dicas diferentes em cada um.
-        </Text>
-      </HelpBox>
-      <Text mt="15">
-        Que número você calça?
-      </Text>
-      <Input
-        placeholder="Número"
-        maxLength={20}
-        value={shoeSize}
-        onChange={(event) => setShoeSize(event.target.value)}
-      />
-      <Text mt="15">
-        Que tamanho você usa?
-      </Text>
-      <Input
-        placeholder="P, M, G ou GG"
-        maxLength={20}
-        value={size}
-        onChange={(event) => setSize(event.target.value)}
-      />
-      <Text fontSize="small" mt="15">
-        Fale sobre o que você gosta ou não gosta, assim seu amigo secreto vai
-        saber o que seria um bom presente pra você. Pode ser uma cor ou um livro
-        que você queira ganhar, um hobby ou do que gosta de fazer.
-      </Text>
-      <Text mt="15">
-        Coisas que você gosta
-      </Text>
-      <Input
-        placeholder="Azul, livros de ficção e chocolate"
-        maxLength={200}
-        value={like}
-        onChange={(event) => setLike(event.target.value)}
-      />
-      <Text mt="15">
-        Coisas que você não gosta
-      </Text>
-      <Input
-        placeholder="Verde, ganhar roupas e sertanejo"
-        maxLength={200}
-        value={dontLike}
-        onChange={(event) => setDontLike(event.target.value)}
-      />
-      <Button type="submit" colorPalette="pine" mt="2" loading={saving}>
-        Salvar informações
+      </Flex>
+
+      <Card gap="18px" p="18px">
+        <Flex flexDir="column" gap="2.5">
+          <Text id="size-label" fontWeight="800" fontSize="17px">
+            Tamanho de roupa
+          </Text>
+          <Grid
+            role="group"
+            aria-labelledby="size-label"
+            templateColumns="repeat(auto-fill, minmax(52px, 1fr))"
+            gap="1.5"
+          >
+            {sizeOptions.map((option) => {
+              const selected = option === size;
+              return (
+                <Button
+                  key={option}
+                  type="button"
+                  size="md"
+                  px="0"
+                  aria-pressed={selected}
+                  variant={selected ? "solid" : "outline"}
+                  borderWidth="2px"
+                  borderColor={selected ? "pine.600" : "border.input"}
+                  bg={selected ? "pine.600" : "bg.input"}
+                  color={selected ? "white" : "fg"}
+                  onClick={() => setSize(selected ? "" : option)}
+                >
+                  {option}
+                </Button>
+              );
+            })}
+          </Grid>
+        </Flex>
+        <Field label="Número do calçado" htmlFor="profile-shoe">
+          <Input
+            id="profile-shoe"
+            inputMode="numeric"
+            placeholder="Ex.: 37"
+            maxLength={20}
+            w="140px"
+            value={shoeSize}
+            onChange={(event) => setShoeSize(event.target.value)}
+          />
+        </Field>
+      </Card>
+
+      <Card gap="18px" p="18px">
+        <Field label={<Text as="span" color="pine.600">Eu gosto de…</Text>} htmlFor="profile-like">
+          <Textarea
+            id="profile-like"
+            rows={3}
+            placeholder="Ex.: chocolate amargo, plantas, livros de receita"
+            maxLength={200}
+            value={like}
+            onChange={(event) => setLike(event.target.value)}
+          />
+        </Field>
+        <Field label={<Text as="span" color="berry.700">Eu não gosto de…</Text>} htmlFor="profile-dontlike">
+          <Textarea
+            id="profile-dontlike"
+            rows={3}
+            placeholder="Ex.: perfume forte, caneca (já tenho muitas!)"
+            maxLength={200}
+            value={dontLike}
+            onChange={(event) => setDontLike(event.target.value)}
+          />
+        </Field>
+      </Card>
+
+      <Button type="submit" h="58px" fontSize="19px" loading={saving}>
+        Salvar
       </Button>
     </Flex>
   );
@@ -103,20 +136,17 @@ const Profile: NextPage = () => {
   const { me } = useGroup(id);
 
   return (
-    <Flex align="center" justify="center" flexDir="column" mb="56">
-      <Header />
-      <Flex
-        w={["90vw", "25vw"]}
-        align="center"
-        justify="center"
-        flexDir="column"
-      >
+    <Flex flexDir="column">
+      <Header backHref={`/grupo/${id ?? ""}`} backLabel="Grupo" />
+      <Page pt="2">
         {id && me ? (
           <ProfileForm groupId={id} me={me} />
         ) : (
-          <Text>Carregando...</Text>
+          <Text color="fg.muted" textAlign="center" py="16">
+            Carregando...
+          </Text>
         )}
-      </Flex>
+      </Page>
     </Flex>
   );
 };

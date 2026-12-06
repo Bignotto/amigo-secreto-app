@@ -158,6 +158,31 @@ const config = defineConfig({
           size: "lg",
         },
       },
+      textarea: {
+        base: {
+          borderRadius: "control",
+          bg: "bg.input",
+          color: "fg",
+          lineHeight: "1.4",
+          _placeholder: { color: "sand.500" },
+        },
+        variants: {
+          size: {
+            lg: { px: "4", py: "3.5", textStyle: "lg", scrollPaddingBottom: "3.5" },
+          },
+          variant: {
+            outline: {
+              borderWidth: "2px",
+              borderColor: "border.input",
+              focusVisibleRing: "inside",
+              focusRingColor: "pine.focusRing",
+            },
+          },
+        },
+        defaultVariants: {
+          size: "lg",
+        },
+      },
     },
   },
   globalCss: {
