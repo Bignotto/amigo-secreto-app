@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NextPage } from "next";
 import NextLink from "next/link";
-import { Text, Flex, Button, Link } from "@chakra-ui/react";
+import { Text, Flex, Button, Heading, Link } from "@chakra-ui/react";
 import { useRouter } from "next/router";
 
 import { useGroup } from "../../../hooks/useGroup";
@@ -10,7 +10,8 @@ import { Header } from "../../../components/Header";
 import { Invite } from "../../../components/Invite";
 import { Group as GroupInfo } from "../../../components/Group";
 import { FriendsList } from "../../../components/FriendsList";
-import { FriendInfo } from "../../../components/Friend";
+import { SecretFriendReveal } from "../../../components/Friend";
+import { Badge, Card, ChevronRight, GiftIcon, Notice, Page } from "../../../components/ui";
 import { HelpBox } from "../../../components/HelpBox";
 import { RecoveryRequests } from "../../../components/RecoveryRequests";
 import { AccessLink } from "../../../components/AccessLink";
@@ -20,7 +21,6 @@ import { similarNameGroups } from "../../../services/duplicates";
 //PÁGINA DO GRUPO
 const Group: NextPage = () => {
   const router = useRouter();
-  const [showFriend, setShowFriend] = useState(false);
   const [drawing, setDrawing] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
@@ -69,166 +69,164 @@ const Group: NextPage = () => {
     }
   };
 
+  const ownerName = members?.find((member) => member.uid === group?.ownerUid)?.name;
+
   if (group === null) {
     return (
-      <Flex align="center" justify="center" flexDir="column">
-        <Header />
-        <Flex w={["95vw", "25vw"]} flexDir="column" gap="3">
-          <Text>Grupo {id} não encontrado.</Text>
-          <Link asChild color="pine.600">
-            <NextLink href="/">Voltar para o início</NextLink>
-          </Link>
-        </Flex>
+      <Flex flexDir="column">
+        <Header backHref="/" backLabel="Início" />
+        <Page>
+          <Card>
+            <Text fontSize="18px" fontWeight="800">
+              Grupo {id} não encontrado
+            </Text>
+            <Text color="fg.muted">
+              Confira o código com quem te convidou. Ele pode ter sido digitado
+              errado ou o grupo foi excluído.
+            </Text>
+            <Button asChild>
+              <NextLink href="/">Voltar para o início</NextLink>
+            </Button>
+          </Card>
+        </Page>
       </Flex>
     );
   }
 
-  return (
-    <Flex align="center" justify="center" flexDir="column" mb="56">
-      <Header />
+  const ready = group && members && me;
 
-      <Flex w={["95vw", "25vw"]} flexDir="column">
-        {!group || !members || !me ? (
-          <Text>Carregando...</Text>
+  const badge = !group ? null : isDrawn ? (
+    <Badge tone="pine">{isOwner ? "Você organiza · sorteado" : "Sorteado"}</Badge>
+  ) : (
+    <Badge tone="gold">
+      {isOwner ? "Você organiza · aguardando sorteio" : "Aguardando o sorteio"}
+    </Badge>
+  );
+
+  return (
+    <Flex flexDir="column">
+      <Header backHref="/" backLabel="Início" />
+      <Page gap="18px">
+        {!ready ? (
+          <Text color="fg.muted" textAlign="center" py="16">
+            Carregando...
+          </Text>
         ) : (
           <>
-            {isOwner && <RecoveryRequests groupId={id ?? ""} isDrawn={isDrawn} />}
-            {!isDrawn && (
-              <Invite
-                code={id ?? ""}
-                pass={password ?? ""}
-                groupName={group.name}
-              />
-            )}
             <GroupInfo
               name={group.name}
               value={group.value}
               date={group.date}
               time={group.time}
               place={group.where}
+              badge={badge}
             />
-            {isDrawn ? (
-              <HelpBox id="group-drawn" title="O sorteio foi feito">
-                <Text>
-                  Só você vê quem tirou. Ninguém mais sabe, nem quem organizou o
-                  grupo.
-                </Text>
-                <Text>
-                  Toque em &quot;Ver meu Amigo Secreto&quot; para ver o nome e o
-                  que a pessoa contou que gosta. O grupo fica salvo em
-                  &quot;Meus grupos&quot;, na tela inicial.
-                </Text>
-              </HelpBox>
-            ) : isOwner ? (
-              <HelpBox id="group-owner" title="Você organiza este grupo">
-                <Text>
-                  Toque em &quot;Enviar convite&quot; para mandar o link, o
-                  código e a senha para seus amigos pelo WhatsApp ou outro app.
-                </Text>
-                <Text>
-                  Quando todos tiverem entrado, toque em &quot;Sortear
-                  grupo&quot;. São precisos pelo menos 3 participantes, e
-                  depois do sorteio ninguém mais pode entrar.
-                </Text>
-                <Text>
-                  Alguém entrou por engano? Use o X ao lado do nome para
-                  remover a pessoa antes do sorteio. Em &quot;Editar
-                  grupo&quot; você muda a data, o local, a senha ou exclui o
-                  grupo.
-                </Text>
-              </HelpBox>
-            ) : (
-              <HelpBox id="group-member" title="Aguardando o sorteio">
-                <Text>
-                  Quem organizou o grupo vai fazer o sorteio quando todos
-                  tiverem entrado. Volte aqui depois para ver quem você tirou.
-                </Text>
-                <Text>
-                  Enquanto isso, conte do que você gosta para ajudar quem te
-                  tirar a escolher o presente.
-                </Text>
-              </HelpBox>
-            )}
-            {isDrawn && (
-              <Flex flexDir="column" mb="3">
-                <Text>O sorteio foi realizado!</Text>
-                <Button colorPalette="berry" onClick={() => setShowFriend(!showFriend)}>
-                  Ver meu Amigo Secreto!
-                </Button>
-                {showFriend && drawnMember && (
-                  <>
-                    <FriendInfo member={drawnMember} />
-                    <Text>
-                      Você pode voltar aqui quando quiser: o grupo fica salvo em
-                      &quot;Meus grupos&quot;, na tela inicial.
-                    </Text>
-                  </>
-                )}
-              </Flex>
-            )}
 
-            {isAnonymous && (
-              <AccessLink groupId={id ?? ""} groupName={group.name} />
-            )}
+            {isOwner && <RecoveryRequests groupId={id ?? ""} isDrawn={isDrawn} />}
 
-            <Button
-              colorPalette="pine"
-              variant="subtle"
-              onClick={() => router.push(`/grupo/${id}/perfil`)}
-            >
-              {me.name}, conte mais sobre você!
-            </Button>
-
-            {duplicates.length > 0 && (
-              <Flex mt="3" p="3" flexDir="column" gap="1" bg="gold.100" borderWidth="1px" borderColor="gold.300" color="gold.900" borderRadius="control">
-                <Text fontWeight="bold">Alguém entrou duas vezes?</Text>
-                <Text fontSize="sm" color="fg.muted">
-                  {duplicateList}: nomes parecidos. Pode ser a mesma pessoa que
-                  entrou de novo por outro navegador. Confirme com ela e remova
-                  o nome que sobrou (no X da lista) antes de sortear. Senão,
-                  alguém vai tirar uma pessoa que não existe.
-                </Text>
-              </Flex>
-            )}
+            {isDrawn && <SecretFriendReveal member={drawnMember} />}
 
             {isOwner && !isDrawn && (
-              <Button
-                width="100%"
-                colorPalette="berry"
-                mt="3"
-                loading={drawing}
-                onClick={handleDrawGroup}
-              >
-                SORTEAR GRUPO
-              </Button>
+              <>
+                <Invite code={id ?? ""} pass={password ?? ""} groupName={group.name} />
+                <HelpBox id="group-owner" title="Você organiza este grupo">
+                  <Text>
+                    Toque em &quot;Enviar convite&quot; para mandar o link, o
+                    código e a senha pelo WhatsApp.
+                  </Text>
+                  <Text>
+                    Alguém entrou por engano? Toque no X ao lado do nome antes
+                    do sorteio. Em &quot;Editar grupo&quot; você muda a data, o
+                    local, a senha ou exclui o grupo.
+                  </Text>
+                </HelpBox>
+              </>
             )}
 
-            {isOwner && (
-              <Button
-                width="100%"
-                mt="3"
-                variant="outline"
-                borderColor="border.input"
-                onClick={() => router.push(`/grupo/${id}/editar`)}
-              >
-                Editar grupo
-              </Button>
+            {!isOwner && !isDrawn && (
+              <Card flexDir="row" align="center" gap="4" borderRadius="22px" px="5" py="22px">
+                <Flex flexShrink={0} aria-hidden="true">
+                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                    <circle cx="28" cy="28" r="27" fill="#F6EAD0" />
+                    <circle cx="28" cy="28" r="14" stroke="#8A5A12" strokeWidth="2.4" />
+                    <path d="M28 20v8l5 4" stroke="#8A5A12" strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </Flex>
+                <Flex flexDir="column" gap="1">
+                  <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="21px" lineHeight="1.2">
+                    Ainda não foi sorteado
+                  </Heading>
+                  <Text fontSize="15px" color="fg.muted">
+                    {ownerName ?? "Quem organizou"} faz o sorteio quando todos
+                    entrarem. Volte aqui depois para ver quem você tirou.
+                  </Text>
+                </Flex>
+              </Card>
+            )}
+
+            {!isOwner && !isDrawn && (
+              <ProfileLink groupId={id ?? ""} name={me.name} solid />
+            )}
+
+            {isAnonymous && <AccessLink groupId={id ?? ""} groupName={group.name} />}
+
+            {duplicates.length > 0 && (
+              <Notice title="Alguém entrou duas vezes?">
+                <Text>
+                  <strong>{duplicateList}</strong> podem ser a mesma pessoa,
+                  que entrou de novo por outro navegador. Confirme e remova o
+                  nome que sobrou antes de sortear, senão alguém vai tirar uma
+                  pessoa que não existe.
+                </Text>
+              </Notice>
             )}
 
             <FriendsList
               groupId={id ?? ""}
-              groupName={group.name}
               members={members}
               ownerUid={group.ownerUid}
+              meUid={me.uid}
               canRemove={isOwner && !isDrawn}
               flagged={flagged}
             />
 
+            {isOwner && !isDrawn && (
+              <Flex flexDir="column" gap="2.5" mt="1">
+                <Button
+                  colorPalette="berry"
+                  h="60px"
+                  borderRadius="16px"
+                  fontSize="19px"
+                  loading={drawing}
+                  loadingText="Sorteando..."
+                  onClick={handleDrawGroup}
+                >
+                  <GiftIcon />
+                  Fazer o sorteio
+                </Button>
+                <Text textAlign="center" fontSize="14px" color="fg.muted">
+                  Mínimo de 3 pessoas. Depois do sorteio ninguém mais entra.
+                </Text>
+              </Flex>
+            )}
+
+            {(isOwner || isDrawn) && (
+              <ProfileLink groupId={id ?? ""} name={me.name} />
+            )}
+
+            {isOwner && (
+              <Button asChild variant="outline" borderColor="border.input" color="fg" h="52px">
+                <NextLink href={`/grupo/${id}/editar`}>Editar grupo</NextLink>
+              </Button>
+            )}
+
             {!isOwner && !isDrawn && (
               <Button
-                mt="8"
+                alignSelf="center"
                 variant="plain"
                 color="berry.700"
+                size="md"
+                mt="2"
                 loading={leaving}
                 onClick={handleLeaveGroup}
               >
@@ -237,9 +235,40 @@ const Group: NextPage = () => {
             )}
           </>
         )}
-      </Flex>
+      </Page>
     </Flex>
   );
 };
+
+// "Conte do que você gosta": solid while it's the main thing left to do
+function ProfileLink({ groupId, name, solid }: { groupId: string; name: string; solid?: boolean }) {
+  return (
+    <Link
+      asChild
+      display="flex"
+      alignItems="center"
+      gap="3.5"
+      p="18px"
+      minH="14"
+      borderRadius="18px"
+      textDecoration="none"
+      bg={solid ? "pine.600" : "pine.100"}
+      color={solid ? "white" : "pine.600"}
+      _hover={{ textDecoration: "none", bg: solid ? "pine.700" : "pine.200" }}
+    >
+      <NextLink href={`/grupo/${groupId}/perfil`}>
+        <Flex flex="1" flexDir="column" gap="0.5" minW="0">
+          <Text fontWeight="800" fontSize={solid ? "18px" : "17px"}>
+            {name}, conte do que você gosta
+          </Text>
+          <Text fontSize="15px" color={solid ? "pine.200" : "pine.500"}>
+            Tamanho, calçado e dicas de presente.
+          </Text>
+        </Flex>
+        <ChevronRight />
+      </NextLink>
+    </Link>
+  );
+}
 
 export default Group;

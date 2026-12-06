@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Flex, Icon, Text } from "@chakra-ui/react";
-import { FiCopy, FiSend } from "react-icons/fi";
+import { FiCopy, FiLink, FiSend } from "react-icons/fi";
 
 import { callApi } from "../services/api";
 
@@ -56,22 +56,32 @@ export function AccessLink({ groupId, groupName }: AccessLinkProps) {
   };
 
   return (
-    <Flex mt="3" mb="3" p="3" flexDir="column" gap="2" bg="bg.card" borderWidth="1px" borderColor="border" borderRadius="control">
-      <Text fontWeight="bold">Guarde seu link de acesso</Text>
-      <Text fontSize="sm" color="fg.muted">
-        Seu lugar no grupo fica salvo só neste navegador. Mande o link para você
-        mesmo (no WhatsApp, por exemplo): se o grupo sumir do app, é só abrir o
-        link para voltar. Não envie para ninguém: quem abrir entra no grupo como
-        você.
-      </Text>
-      <Flex gap="2">
-        <Button flex="1" colorPalette="pine" disabled={busy} onClick={handleSend}>
+    <Flex as="section" bg="bg.subtle" borderRadius="card" p="18px" flexDir="column" gap="3">
+      <Flex gap="3" align="flex-start">
+        <Icon boxSize="5" color="pine.600" flexShrink={0} mt="0.5">
+          <FiLink />
+        </Icon>
+        <Flex flexDir="column" gap="1" fontSize="15px" lineHeight="1.45">
+          <Text as="h2" fontFamily="body" fontSize="17px" fontWeight="800">
+            Guarde seu link de acesso
+          </Text>
+          <Text color="fg.subtle">
+            Seu lugar fica salvo só neste celular. Mande o link para você mesmo
+            (no WhatsApp, por exemplo). Se o grupo sumir, é só abrir.
+          </Text>
+          <Text color="berry.700" fontWeight="700">
+            Não envie para ninguém: quem abrir entra como você.
+          </Text>
+        </Flex>
+      </Flex>
+      <Flex gap="2.5">
+        <Button flex="1" variant="outline" borderColor="pine.600" bg="bg.card" disabled={busy} onClick={handleSend}>
           <Icon boxSize="4">
             <FiSend />
           </Icon>
           Enviar para mim
         </Button>
-        <Button variant="outline" borderColor="border.input" disabled={busy} onClick={handleCopy}>
+        <Button variant="outline" borderColor="border.input" color="fg" disabled={busy} onClick={handleCopy}>
           <Icon boxSize="4">
             <FiCopy />
           </Icon>

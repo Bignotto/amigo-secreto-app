@@ -1,12 +1,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { onValue, ref } from "firebase/database";
-import { Button, Flex, Input, Text } from "@chakra-ui/react";
+import { Button, Flex, Grid, Heading, Input, Text } from "@chakra-ui/react";
 
 import { database } from "../services/firebase";
 import { callApi } from "../services/api";
 import { useAuth } from "../contexts/AuthContext";
 import { RecoveryRequest } from "../hooks/IGroup";
+import { Card, Field, Notice } from "./ui";
 
 interface Candidate {
   uid: string;
@@ -96,90 +97,120 @@ export function RecoverAccess({ groupId, request }: RecoverAccessProps) {
 
   if (request?.status === "pending" && !open) {
     return (
-      <Flex mt="5" p="3" flexDir="column" gap="2" bg="bg.card" borderWidth="1px" borderColor="border" borderRadius="control">
-        <Text fontWeight="bold">Pedido enviado</Text>
-        <Text fontSize="sm" color="fg.muted">
-          Você pediu para voltar ao grupo como {request.memberName}. Avise{" "}
-          {organizer} para abrir o grupo no app e aprovar. Esta página abre o
-          grupo sozinha assim que o pedido for aprovado.
+      <Card align="center" textAlign="center" gap="2.5" borderRadius="22px" py="6">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="27" fill="#E6EFE9" />
+          <path d="M18 29l7 7 13-15" stroke="#1F4D3A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize="22px">
+          Pedido enviado
+        </Heading>
+        <Text color="fg.subtle">
+          Você pediu para voltar como <strong>{request.memberName}</strong>.
+          Avise {organizer} para abrir o grupo e aprovar. Esta tela abre o grupo
+          sozinha quando o pedido for aprovado.
         </Text>
-        <Button size="sm" variant="plain" color="fg.muted" onClick={() => setOpen(true)}>
+        <Button variant="plain" size="md" textDecoration="underline" onClick={() => setOpen(true)}>
           Escolhi o nome errado
         </Button>
-      </Flex>
+      </Card>
     );
   }
 
   if (!open) {
     return (
-      <Flex mt="8" flexDir="column" gap="2">
+      <Flex flexDir="column" gap="2.5" mt="3" pt="5" borderTopWidth="1px" borderColor="border">
         {request?.status === "rejected" && (
-          <Text fontSize="sm" color="berry.700">
-            Seu pedido para voltar como {request.memberName} foi recusado. Fale
-            com quem organizou o grupo.
-          </Text>
+          <Notice>
+            <Text>
+              Seu pedido para voltar como {request.memberName} foi recusado.
+              Fale com quem organizou o grupo.
+            </Text>
+          </Notice>
         )}
-        <Text fontSize="sm" color="fg.muted">
-          Já tinha entrado neste grupo e ele sumiu do app? Não entre de novo:
-          recupere seu lugar.
+        <Text fontSize="15px" color="fg.muted">
+          Já tinha entrado neste grupo e ele sumiu do celular? Não entre de
+          novo: recupere seu lugar.
         </Text>
-        <Button variant="outline" borderColor="border.input" onClick={() => setOpen(true)}>
+        <Button variant="outline" borderColor="border.input" color="fg" onClick={() => setOpen(true)}>
           Já participo deste grupo
         </Button>
       </Flex>
     );
   }
 
+  const step = candidates ? 2 : 1;
+
   return (
-    <Flex mt="8" p="3" flexDir="column" gap="2" bg="bg.card" borderWidth="1px" borderColor="border" borderRadius="control">
-      <Text fontWeight="bold">Recuperar meu lugar no grupo</Text>
+    <Card as="section" gap="4" borderRadius="22px">
+      <Flex flexDir="column" gap="2.5">
+        <Grid templateColumns="repeat(3, minmax(0, 1fr))" gap="1.5" aria-hidden="true">
+          {[1, 2, 3].map((i) => (
+            <Flex key={i} h="1.5" borderRadius="full" bg={i <= step ? "pine.600" : "sand.300"} />
+          ))}
+        </Grid>
+        <Text fontSize="14px" fontWeight="800" color="fg.muted">
+          Passo {step} de 3
+        </Text>
+        <Heading as="h2" fontFamily="heading" fontWeight="700" fontSize="26px" color="pine.600">
+          Recuperar meu lugar
+        </Heading>
+      </Flex>
       {!candidates ? (
-        <Flex as="form" flexDir="column" gap="2" onSubmit={handlePassword}>
-          <Text fontSize="sm" color="fg.muted">
-            Digite a senha do grupo para ver a lista de participantes e escolher
-            o seu nome.
-          </Text>
-          <Input
-            placeholder="Senha do grupo"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          <Button type="submit" colorPalette="pine" loading={busy}>
+        <Flex as="form" flexDir="column" gap="3" onSubmit={handlePassword}>
+          <Field
+            label="Senha do grupo"
+            htmlFor="recover-password"
+            hint="Com a senha, você vê a lista de participantes e escolhe o seu nome."
+          >
+            <Input
+              id="recover-password"
+              placeholder="A mesma do convite"
+              autoCapitalize="none"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </Field>
+          <Button type="submit" loading={busy}>
             Continuar
           </Button>
         </Flex>
       ) : (
-        <>
-          <Text fontSize="sm" color="fg.muted">
-            Qual destes é você? {organizer} vai receber o pedido e precisa
-            aprovar.
+        <Flex flexDir="column" gap="2.5">
+          <Text fontWeight="800" fontSize="17px">
+            Qual destes é você?
           </Text>
           {candidates.length === 0 && (
-            <Text fontSize="sm">Não há participantes para recuperar.</Text>
+            <Text color="fg.muted">Não há participantes para recuperar.</Text>
           )}
-          {candidates.map((candidate) => (
-            <Button
-              key={candidate.uid}
-              variant="outline"
-              borderColor="border.input"
-              color="fg"
-              justifyContent="flex-start"
-              disabled={busy}
-              onClick={() => handleChoose(candidate)}
-            >
-              {candidate.name}
-            </Button>
-          ))}
-          <Text fontSize="xs" color="fg.muted">
-            Você organizou o grupo e perdeu o acesso? Abra o seu link de acesso
-            pessoal, se você o guardou, ou escreva para o suporte pelo e-mail
-            na página de privacidade.
+          <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap="2.5">
+            {candidates.map((candidate) => (
+              <Button
+                key={candidate.uid}
+                variant="outline"
+                borderColor="border"
+                color="fg"
+                fontWeight="700"
+                justifyContent="flex-start"
+                px="4"
+                disabled={busy}
+                onClick={() => handleChoose(candidate)}
+              >
+                <Text truncate>{candidate.name}</Text>
+              </Button>
+            ))}
+          </Grid>
+          <Text fontSize="14px" color="fg.muted">
+            {organizer} recebe o pedido e precisa aprovar. Você organizou o
+            grupo e perdeu o acesso? Abra o seu link de acesso pessoal, se o
+            guardou, ou escreva para o suporte pelo e-mail da página de
+            privacidade.
           </Text>
-        </>
+        </Flex>
       )}
-      <Button size="sm" variant="plain" color="fg.muted" onClick={() => setOpen(false)}>
+      <Button variant="plain" size="md" color="fg.muted" onClick={() => setOpen(false)}>
         Cancelar
       </Button>
-    </Flex>
+    </Card>
   );
 }

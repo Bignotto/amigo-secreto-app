@@ -46,62 +46,54 @@ export function Invite(props: InviteProps) {
   };
 
   return (
-    <Flex mt="3" mb="3" borderRadius="card" bg="bg.card" borderWidth="2px" borderStyle="dashed" borderColor="gold.500" justify="center">
-      <Flex justify="center" flexDir="column" w="100%" px="4">
-        <Flex mt="3" justify="center">
-          <Text
-           
-            color="fg"
-            fontWeight="bold"
-            fontSize="20px"
-          >
-            Código do Convite:
-          </Text>
-        </Flex>
-        <Flex justify="center">
-          <Text
-            fontFamily="mono"
-            fontSize="52px"
-            color="fg"
-            fontWeight="bold"
-          >
-            {code}
-          </Text>
-        </Flex>
-        <Flex justify="center" mt="-4" mb="3">
-          <Text
-            fontFamily="mono"
-            fontWeight="bold"
-            color="fg"
-            fontSize="smaller"
-          >
-            Senha: {pass}
-          </Text>
-        </Flex>
-        <Flex gap="2" mb="4">
-          <Button
-            flex="1"
-            colorPalette="pine"
-            onClick={handleShare}
-          >
-            <Icon boxSize="4">
-              <FiShare2 />
-            </Icon>
-            Enviar convite
-          </Button>
-          <Button
-            variant="outline"
-            borderColor="border.input"
-            color="fg"
-            _hover={{ bg: "sand.200" }}
-            onClick={handleCopy}
-          >
-            <Icon boxSize="4">
-              <FiCopy />
-            </Icon>
-            {copied ? "Copiado!" : "Copiar"}
-          </Button>
-        </Flex>
+    <Flex
+      as="section"
+      bg="bg.card"
+      borderWidth="2px"
+      borderStyle="dashed"
+      borderColor="gold.500"
+      borderRadius="22px"
+      px="5"
+      py="22px"
+      flexDir="column"
+      align="center"
+      gap="1"
+      textAlign="center"
+    >
+      <Text as="h2" fontFamily="body" fontSize="16px" fontWeight="800" color="fg.muted" mb="1.5">
+        Convite para a família
+      </Text>
+      <Text fontSize="14px" fontWeight="700" color="fg.muted">
+        Código
+      </Text>
+      <Text fontFamily="mono" fontWeight="800" fontSize="46px" letterSpacing="8px" lineHeight="1.1">
+        {code}
+      </Text>
+      <Text fontSize="16px" mt="1">
+        Senha:{" "}
+        <Text as="strong" fontFamily="mono">
+          {pass}
+        </Text>
+      </Text>
+      <Flex gap="2.5" w="100%" mt="4">
+        <Button flex="1" onClick={handleShare}>
+          <Icon boxSize="5">
+            <FiShare2 />
+          </Icon>
+          Enviar convite
+        </Button>
+        <Button
+          variant="outline"
+          borderColor="border.input"
+          color="fg"
+          _hover={{ bg: "sand.200" }}
+          onClick={handleCopy}
+        >
+          <Icon boxSize="4">
+            <FiCopy />
+          </Icon>
+          {copied ? "Copiado!" : "Copiar"}
+        </Button>
       </Flex>
     </Flex>
   );
